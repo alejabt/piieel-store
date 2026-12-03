@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # lb:// = buscar el servicio por su nombre en Eureka
+            - id: usuarios
+              uri: lb://usuarios-service
+              predicates:
+                - Path=/api/usuarios/**
+            - id: catalogo
+              uri: lb://catalogo-service
+              predicates:
+                - Path=/api/catalogo/**
+            - id: ventas
+              uri: lb://ventas-service
+              predicates:
+                - Path=/api/ventas/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true

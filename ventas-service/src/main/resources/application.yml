@@ -1,0 +1,23 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: ventas-service
+  datasource:
+    # En Docker estas variables las pone docker-compose.yml.
+    # Si corres el servicio desde IntelliJ, usa el MySQL del contenedor (puerto 3308).
+    url: ${DB_URL:jdbc:mysql://localhost:3308/db_ventas}
+    username: ${DB_USER:piieel}
+    password: ${DB_PASSWORD:piieel123}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true

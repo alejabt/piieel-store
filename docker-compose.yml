@@ -1,0 +1,87 @@
+# PiiEEL Store: todo el sistema arranca con
+#   docker compose up --build
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: piieel-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_USER: piieel
+      MYSQL_PASSWORD: piieel123
+      TZ: America/Bogota
+    ports:
+      - "3308:3306"   # 3308 en tu PC para no chocar con XAMPP (3307) ni con el otro MySQL (3306)
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  eureka-server:
+    build: ./eureka-server
+    container_name: piieel-eureka
+    ports:
+      - "8761:8761"
+
+  gateway-service:
+    build: ./gateway-service
+    container_name: piieel-gateway
+    environment:
+      EUREKA_URL: http://eureka-server:8761/eureka
+    ports:
+      - "8080:8080"
+    depends_on:
+      - eureka-server
+    restart: on-failure
+
+  usuarios-service:
+    build: ./usuarios-service
+    container_name: piieel-usuarios
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/db_usuarios
+      EUREKA_URL: http://eureka-server:8761/eureka
+    ports:
+      - "8081:8081"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    restart: on-failure
+
+  catalogo-service:
+    build: ./catalogo-service
+    container_name: piieel-catalogo
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/db_catalogo
+      EUREKA_URL: http://eureka-server:8761/eureka
+    ports:
+      - "8082:8082"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    restart: on-failure
+
+  ventas-service:
+    build: ./ventas-service
+    container_name: piieel-ventas
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/db_ventas
+      EUREKA_URL: http://eureka-server:8761/eureka
+    ports:
+      - "8083:8083"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    restart: on-failure
+
+volumes:
+  mysql-data:

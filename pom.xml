@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Proyecto raíz: solo agrupa los microservicios para abrirlos juntos en IntelliJ.
+     Cada servicio se compila y se ejecuta por su cuenta. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>co.piieel</groupId>
+    <artifactId>piieel-store</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>piieel-store</name>
+
+    <modules>
+        <module>eureka-server</module>
+        <module>gateway-service</module>
+        <module>usuarios-service</module>
+        <module>catalogo-service</module>
+        <module>ventas-service</module>
+    </modules>
+</project>
