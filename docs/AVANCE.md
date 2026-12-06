@@ -55,3 +55,32 @@ Invoke-RestMethod http://localhost:8080/api/usuarios/usuarios -Headers @{ Author
 - El gateway rechaza rutas con `..`, `;`, `%` o `//`, porque permitirían disfrazar una ruta protegida como pública.
 - Siempre debe quedar al menos un administrador activo.
 - Si se desactiva un usuario, su token sigue sirviendo hasta que venza (máximo 8 horas).
+
+## Fase 5 · Ventas ✅
+
+**Hecho**
+
+- Entidades `cliente`, `pedido`, `detalle_pedido`, `pago` y `movimiento_caja`.
+- Los pedidos toman precio, costo y stock del catálogo con OpenFeign. Si falta stock, quedan como ENCARGO.
+- Circuit breaker con Resilience4j: si catálogo está caído, ventas responde 503 "intente más tarde" y se recupera solo. El panel sigue funcionando, sin la lista de stock bajo.
+- Estados, abono mínimo del 50 %, reserva de stock, 30 días para recoger, cancelación con saldo a favor, caja y reportes.
+- Al crear el pedido se devuelve el enlace de WhatsApp con el resumen.
+- Pruebas unitarias de las reglas de negocio (`PedidoServiceImplTest`).
+
+**Cómo probarlo**
+
+- Swagger: http://localhost:8083/swagger-ui.html
+- Circuit breaker: `docker stop piieel-catalogo`, crear un pedido (responde 503) y luego `docker start piieel-catalogo`.
+
+**Decisiones propias**
+
+- **El pago mueve el estado.** El primer abono debe ser de al menos la mitad y pasa el pedido a SEPARADO; el que completa el total lo pasa a PAGADO. El stock se descuenta en ese momento, no al crear el pedido.
+- **PAGADO puede pasar directo a ENTREGADO**, para cuando la clienta recoge el uniforme y no hay envío.
+- Solo se puede cancelar antes de enviar.
+- **Pagar con saldo a favor no crea movimiento de caja**: ese dinero ya había entrado con el pedido cancelado y se contaría dos veces.
+- **Una venta cuenta el día en que se termina de pagar.** Los separados no suman en "ventas" hasta completar el pago, pero sus abonos sí aparecen en la caja.
+- La ganancia solo resta los costos conocidos; el panel avisa cuántas prendas vendidas no tienen costo registrado. El CSV no trae costos, así que **hoy ninguna prenda lo tiene**.
+- Se puede encargar una talla que no existe en el inventario. Se cobra el precio más alto de ese mismo modelo, color y tela, porque algunas tallas están rebajadas.
+- Columnas agregadas: en `pedido`, `modalidad` (separar o completo), `ciudad_envio` y `direccion_envio`; en `detalle_pedido`, `descripcion` y `por_encargo`.
+- Los descuentos adicionales y el valor del bordado solo los puede poner el personal. Un pedido hecho desde la tienda tampoco cambia los datos de una clienta ya registrada.
+- Un pedido con pagos no se puede eliminar, solo cancelar.

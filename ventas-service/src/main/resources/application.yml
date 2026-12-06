@@ -16,6 +16,44 @@ spring:
     hibernate:
       ddl-auto: update
     open-in-view: false
+    properties:
+      hibernate:
+        # Trae detalles y pagos de varios pedidos en una sola consulta
+        default_batch_fetch_size: 50
+  web:
+    locale: es
+    locale-resolver: fixed
+  cloud:
+    loadbalancer:
+      cache:
+        ttl: 5s
+    openfeign:
+      client:
+        config:
+          catalogo-service:
+            connect-timeout: 2000
+            read-timeout: 5000
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      catalogo:
+        # Si fallan la mitad de las últimas 10 llamadas, deja de insistir durante 10 segundos
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 2
+        ignore-exceptions:
+          - co.piieel.ventas.exception.NegocioException
+
+piieel:
+  whatsapp:
+    numero: ${WHATSAPP_NUMERO:573028219417}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
 
 eureka:
   client:
