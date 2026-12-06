@@ -1,0 +1,72 @@
+seccion,estilo,descripcion,talla,pieza,unidades,precio_unitario,origen,nota
+Color,Coral Vital,Salmón,XXS,Solo blusa,1,50000,Propio,
+Color,Renova,Fucsia cruzado clásico,XXS,Conjunto,1,140000,Propio,
+Color,Coral Vital,Salmón,XS,Conjunto,1,170000,Propio,
+Color,Ímpetu,Jogger verde,XS,Conjunto,1,170000,Propio,
+Color,Azur,Azul cielo,XS,Conjunto,1,170000,Propio,
+Color,Esplendor,Polo bota ancha,XS,Conjunto,1,170000,Propio,
+Color,Azur,Verde oliva cuello militar con cierre,XS,Conjunto,1,170000,Propio,
+Color,Esencia Vital,Jogger verde oliva,XS,Conjunto,1,170000,Propio,En su lista dice JOGGEER; ella dijo que el jogger se llama Esencia Vital
+Color,Sin nombre (rosado nuevo),Rosado estilo nuevo,XS,Conjunto,1,170000,Propio,"Estilo nuevo, falta el nombre"
+Color,Lyra,Rojo de cierre corto sin bolsillo,S,Conjunto,1,180000,Propio,En su lista dice LRA
+Color,Lyra,Rojo de cierre corto con bolsillo,S,Conjunto,1,180000,Propio,
+Color,Esplendor,"Magenta con gris, polo, bota ancha",S,Conjunto,2,180000,Propio,
+Color,Aura,Negro elegante,S,Conjunto,1,180000,Propio,
+Color,Clásico,Negro cuello V,S,Conjunto,1,180000,Propio,
+Color,Clásico,Palo de rosa,S,Conjunto,1,180000,Propio,
+Color,Clásico,Azul rey,S,Conjunto,1,180000,Propio,
+Color,Clásico,Índigo,S,Conjunto,1,140000,Propio,
+Color,Clásico,Verde oliva,S,Conjunto,1,180000,Propio,
+Color,Esencia Vital,Lila jogger,S,Conjunto,2,180000,Propio,
+Color,Esencia Vital,Verde oliva jogger,S,Conjunto,1,180000,Propio,
+Color,Esencia Vital,Rosado jogger,S,Conjunto,1,180000,Propio,
+Color,Dulce Esencia,Azul cielo oscuro,S,Conjunto,1,180000,Propio,En su lista el total de esta fila dice 170.000
+Color,Dulce Esencia,Fucsia con negro,S,Conjunto,2,180000,Propio,
+Color,Dulce Esencia,Verde oliva con gris,S,Conjunto,1,180000,Propio,
+Color,Azur,Azul cielo cuello militar,S,Conjunto,1,150000,Medellín,Marcado MEDELLIN en rojo: ¿comprado para revender?
+Color,Azur,Verde oliva cuello militar,S,Conjunto,1,180000,Propio,
+Color,Clásico,Índigo,L,Conjunto,1,180000,Medellín,Marcado MEDELLIN en rojo
+Color,Dulce Esencia,Fucsia con negro,L,Conjunto,1,180000,Propio,
+Color,Imperium,"Verde petróleo polo, pantalón elegante",L,Conjunto,1,180000,Propio,En su lista el total de esta fila dice 170.000
+Color,Renova,Fucsia cruzado,L,Conjunto,1,180000,Propio,
+Color,Renova,Verde oliva cruzado,L,Conjunto,1,180000,Propio,
+Color,Azur,Azul claro cuello militar,L,Conjunto,1,180000,Medellín,Marcado MEDELLIN en rojo
+Color,Coral Vital,Salmón jogger,L,Conjunto,1,170000,Propio,
+Color,Coral Vital,Salmón,XL,Conjunto,1,170000,Propio,
+Color,Lyra,Rojo cierre corto con bolsillos,XL,Conjunto,1,180000,Propio,En su lista el total de esta fila dice 170.000
+Color,Renova,Verde oliva cruzado,XL,Conjunto,1,180000,Propio,En su lista el total de esta fila dice 170.000
+Color,Renova,Fucsia,L-XXL,Blusa y pantalón de distinta talla,1,180000,Propio,"Blusa L, pantalón XXL (escrito B-L P-XXL); total en su lista 170.000"
+Tallas combinadas,Azur,Palo de rosa cuello militar,S-M,Blusa y pantalón de distinta talla,1,180000,Propio,"Blusa S, pantalón M; total en su lista 170.000"
+Tallas combinadas,Dulce Esencia,Café con abano,S-M,Blusa y pantalón de distinta talla,1,180000,Propio,Total en su lista 170.000
+Tallas combinadas,Dulce Esencia,Gris con azul cielo oscuro,L-M,Blusa y pantalón de distinta talla,1,180000,Propio,Total en su lista 170.000
+Tallas combinadas,Lyra,Azul cielo oscuro (cierre corto),L-M,Blusa y pantalón de distinta talla,1,180000,Propio,Total en su lista 170.000
+Hombres,Clásico,Negro,M,Conjunto,1,180000,Propio,
+Hombres,Clásico,Negro con gris,M,Conjunto,1,180000,Propio,
+Hombres,Redondo,Negro con gris cuello redondo,M,Conjunto,1,180000,Propio,El estilo Redondo no está en el catálogo
+Tela premium,Aura,Negro elegante,XS,Conjunto,1,239000,Propio,
+Tela premium,Coral Vital,Negro jogger,S,Conjunto,1,239000,Propio,
+Tela premium,Aura,Negro elegante,S,Conjunto,1,239000,Propio,
+Tela premium,Esplendor,Negro polo bota ancha,M,Conjunto,1,239000,Propio,
+Tela premium,Nova,Mandarino cierre corto con negro,M,Conjunto,1,239000,Propio,
+Tela premium,Nova,Mandarino con cierre corto con gris,M,Conjunto,1,239000,Propio,
+Tela premium,Nova,Mandarino combinado blusa con negro,M,Conjunto,1,239000,Propio,
+Tela premium,Signature,Mandarino polo bota ancha,M,Conjunto,1,239000,Propio,
+Tela premium,Lyra,Mandarino con cierre corto y bolsillos,L,Conjunto,1,239000,Propio,
+Tela premium,Aura,Negro elegante,L,Conjunto,1,239000,Propio,
+Blancos,Coral Vital,Cuello bandeja jogger,XXS,Conjunto,1,140000,Propio,
+Blancos,Renova,Cruzado,XXS,Conjunto,1,140000,Propio,
+Blancos,Coral Vital,Cuello bandeja jogger,XS,Conjunto,2,170000,Propio,
+Blancos,Coral Vital,Cuello bandeja pantalón recto,XS,Conjunto,1,170000,Propio,
+Blancos,Renova,Cruzado,XS,Conjunto,1,170000,Propio,
+Blancos,Lyra,Cierre corto y bolsillos,XS,Conjunto,1,170000,Propio,
+Blancos,Coral Vital,Cuello bandeja bota recta,S,Conjunto,1,170000,Propio,
+Blancos,Lyra,"Cierre corto con bolsillo, pantalón jogger",S,Conjunto,1,170000,Propio,
+Blancos,Renova,Cruzado,S,Conjunto,1,170000,Propio,
+Blancos,Clásico,Clásico con líneas negras,M,Conjunto,1,150000,Medellín,En la columna de estilo dice MEDELLIN
+Blancos,Lyra,Cierre corto con bolsillos,M,Conjunto,1,170000,Propio,
+Blancos,Coral Vital,Cuello bandeja jogger,M,Conjunto,2,170000,Propio,
+Blancos,Renova,Cruzado,M,Conjunto,1,170000,Propio,
+Blancos,Coral Vital,Cuello bandeja jogger,L,Conjunto,1,170000,Propio,En su lista dice 'jogger 2'
+Blancos,Lyra,Cierre corto con bolsillo,XL,Conjunto,1,170000,Propio,
+Blancos,Coral Vital,Cuello bandeja jogger,XL,Conjunto,1,170000,Propio,
+Blancos,Coral Vital,Blusa cuello bandeja,L,Solo blusa,1,80000,Propio,

@@ -31,6 +31,7 @@ services:
     build: ./gateway-service
     container_name: piieel-gateway
     environment:
+      TZ: America/Bogota
       EUREKA_URL: http://eureka-server:8761/eureka
     ports:
       - "8080:8080"
@@ -42,6 +43,7 @@ services:
     build: ./usuarios-service
     container_name: piieel-usuarios
     environment:
+      TZ: America/Bogota
       DB_URL: jdbc:mysql://mysql:3306/db_usuarios
       EUREKA_URL: http://eureka-server:8761/eureka
     ports:
@@ -54,13 +56,19 @@ services:
     restart: on-failure
 
   catalogo-service:
-    build: ./catalogo-service
+    build:
+      context: ./catalogo-service
+      additional_contexts:
+        datos: ./db   # de aquí sale el CSV del inventario inicial
     container_name: piieel-catalogo
     environment:
+      TZ: America/Bogota
       DB_URL: jdbc:mysql://mysql:3306/db_catalogo
       EUREKA_URL: http://eureka-server:8761/eureka
     ports:
       - "8082:8082"
+    volumes:
+      - fotos:/app/fotos
     depends_on:
       mysql:
         condition: service_healthy
@@ -72,6 +80,7 @@ services:
     build: ./ventas-service
     container_name: piieel-ventas
     environment:
+      TZ: America/Bogota
       DB_URL: jdbc:mysql://mysql:3306/db_ventas
       EUREKA_URL: http://eureka-server:8761/eureka
     ports:
@@ -85,3 +94,4 @@ services:
 
 volumes:
   mysql-data:
+  fotos:

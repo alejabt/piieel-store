@@ -14,10 +14,42 @@ spring:
     hibernate:
       ddl-auto: update
     open-in-view: false
+    properties:
+      hibernate:
+        # Trae variantes e imágenes de varios productos en una sola consulta
+        default_batch_fetch_size: 50
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  web:
+    locale: es
+    locale-resolver: fixed
+
+piieel:
+  fotos:
+    carpeta: ${FOTOS_DIR:fotos}
+  inventario:
+    archivo: ${INVENTARIO_CSV:db/inventario-enero-2026.csv}
+  tienda:
+    # Página web de la tienda, a donde llevan los enlaces de campaña
+    url: ${TIENDA_URL:http://localhost:8090}
+  enlaces:
+    # Dirección pública del gateway, con la que empiezan los enlaces cortos
+    url: ${ENLACES_URL:http://localhost:8080}
+  whatsapp:
+    numero: ${WHATSAPP_NUMERO:573028219417}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
 
 eureka:
   client:
+    registry-fetch-interval-seconds: 5
     service-url:
       defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
   instance:
     prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
