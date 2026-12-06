@@ -1,5 +1,9 @@
 # Avance de PiiEEL Store
 
+Las fases 2 a 6 están terminadas y probadas con Docker. Lo que falta y lo que hay que confirmar está [al final](#qué-falta).
+
+> Para abrir Swagger (8081, 8082, 8083), Eureka (8761) o MySQL (3308) hay que quitar el `#` a sus puertos en `docker-compose.yml`. Desde la fase 6 solo se publican 8080 y 8090.
+
 ## Fase 2 · Esqueleto de microservicios ✅
 
 Eureka, gateway, tres servicios y MySQL con Docker Compose.
@@ -84,3 +88,47 @@ Invoke-RestMethod http://localhost:8080/api/usuarios/usuarios -Headers @{ Author
 - Columnas agregadas: en `pedido`, `modalidad` (separar o completo), `ciudad_envio` y `direccion_envio`; en `detalle_pedido`, `descripcion` y `por_encargo`.
 - Los descuentos adicionales y el valor del bordado solo los puede poner el personal. Un pedido hecho desde la tienda tampoco cambia los datos de una clienta ya registrada.
 - Un pedido con pagos no se puede eliminar, solo cancelar.
+
+## Fase 6 · Web ✅
+
+**Hecho**
+
+- Módulo `web` (8090) con Thymeleaf y Bootstrap 5. No tiene base de datos: todo lo pide al gateway con `RestClient`.
+- Tienda: inicio, catálogo con filtros, ficha con selector de color, tela, modelo y talla, carrito en sesión, pedido por WhatsApp y guía de tallas.
+- Panel con menú inferior en el celular: inicio, productos con fotos por color, inventario con − y +, pedidos, venta manual, clientes, caja, enlaces y usuarios.
+- El JWT se guarda en la sesión del servidor; el navegador solo recibe una cookie HttpOnly. CSRF activo en todos los formularios.
+- Solo se publican los puertos 8080 y 8090.
+
+**Cómo probarlo**
+
+1. En http://localhost:8090 abre un uniforme, elige talla, agrégalo al carrito y envía el pedido. Se abre WhatsApp con el resumen.
+2. En http://localhost:8090/admin entra con el administrador del `.env`.
+3. En Pedidos, abre el que creaste, registra la mitad (pasa a Separado) y luego el resto (pasa a Pagado). El inventario y la caja cambian solos.
+4. Crea un usuario con rol de vendedora y entra con él: no ve caja, productos, enlaces ni usuarios.
+
+**Decisiones propias**
+
+- **Mientras un producto no tenga fotos, la tienda muestra un dibujo del uniforme en su color**, con el aviso "Dibujo de referencia". Al subir la primera foto de ese color, el dibujo desaparece.
+- La ficha tiene un selector más, "Modelo", porque un mismo color puede venir en jogger, bota recta o solo blusa.
+- Las tallas sin stock se ven con línea punteada y se piden por encargo, incluso las que nunca han estado en el inventario.
+- El pedido se guarda al tocar "Enviar pedido por WhatsApp", aunque la persona no llegue a enviar el mensaje. Queda como Pendiente y no descuenta inventario.
+- Si la vendedora intenta abrir una sección que no le corresponde, vuelve a Pedidos.
+- La sesión del panel dura lo mismo que el token: 8 horas. Al reiniciar el contenedor `web` se cierran las sesiones y se vacían los carritos.
+
+## Qué falta
+
+**Confirmar con la dueña**
+
+- **Guía de tallas:** las medidas son de referencia, no las del molde de PiiEEL. Se cambian en `web/src/main/resources/application.yml`.
+- **Esplendor XS "Polo bota ancha":** falta el color. Está como "Por confirmar" y así se ve en la tienda.
+- **Costos:** ninguna prenda tiene costo, así que la ganancia del panel es igual a las ventas hasta que se registren.
+- **Descuentos:** ningún producto tiene descuento, por eso el filtro "Con 5 % dto" sale vacío. Se pone en la edición de cada producto.
+- **Descripciones casi iguales** en el inventario ("con bolsillo", "con bolsillos") aparecen como modelos distintos. Se unen editando las prendas para que digan lo mismo.
+
+**Por hacer**
+
+- Subir las fotos reales de los productos.
+- Agregar las capturas al `README.md`.
+- Antes de publicar en internet: cambiar todas las claves del `.env`, poner https, agregar `COOKIE_SEGURA: "true"` al servicio `web` en `docker-compose.yml` y cambiar `TIENDA_URL` y `ENLACES_URL` por las direcciones públicas.
+- Programar copias de seguridad de la base de datos y de las fotos.
+- El formulario de pedidos es público y no tiene límite de envíos ni captcha: alguien podría llenar la lista con pedidos falsos. No afectarían el inventario ni la caja.

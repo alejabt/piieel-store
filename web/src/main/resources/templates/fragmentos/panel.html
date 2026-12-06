@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="es"
+      th:fragment="pagina(titulo, contenido)">
+<head>
+    <th:block th:replace="~{fragmentos/comunes :: estilos}"></th:block>
+    <title th:text="${titulo} + ' · Panel PiiEEL'">Panel PiiEEL</title>
+    <meta name="robots" content="noindex">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+</head>
+<body class="panel">
+<nav class="lateral" aria-label="Panel">
+    <a class="marca" th:href="@{/}">PiiEEL</a>
+    <th:block th:replace="~{fragmentos/panel :: principales}"></th:block>
+    <th:block th:replace="~{fragmentos/panel :: secundarios}"></th:block>
+    <div class="salida">
+        <small sec:authentication="principal.nombre"></small>
+        <form th:action="@{/admin/logout}" method="post"><button><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Salir</button></form>
+    </div>
+</nav>
+
+<main id="contenido" th:replace="${contenido}"></main>
+
+<nav class="barra-inferior" aria-label="Panel">
+    <th:block th:replace="~{fragmentos/panel :: principales}"></th:block>
+    <button type="button" data-bs-toggle="offcanvas" data-bs-target="#menu-mas" aria-controls="menu-mas">
+        <i class="bi bi-three-dots" aria-hidden="true"></i> Más
+    </button>
+</nav>
+<div class="offcanvas offcanvas-bottom" tabindex="-1" id="menu-mas" aria-label="Más opciones">
+    <div class="offcanvas-body menu-mas">
+        <th:block th:replace="~{fragmentos/panel :: secundarios}"></th:block>
+        <a th:href="@{/}"><i class="bi bi-shop" aria-hidden="true"></i> Ver la tienda</a>
+        <form th:action="@{/admin/logout}" method="post"><button><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Salir</button></form>
+    </div>
+</div>
+<th:block th:replace="~{fragmentos/comunes :: bootstrap}"></th:block>
+<script th:src="@{/js/panel.js}"></script>
+
+<!-- Opciones de uso diario: van en la barra inferior del celular -->
+<th:block th:remove="all">
+    <th:block th:fragment="principales">
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}" th:classappend="${ruta == '/admin'} ? 'activo'"><i class="bi bi-house" aria-hidden="true"></i> Inicio</a>
+        <a th:href="@{/admin/pedidos}" th:classappend="${#strings.startsWith(ruta, '/admin/pedidos')} ? 'activo'"><i class="bi bi-receipt" aria-hidden="true"></i> Pedidos</a>
+        <a th:href="@{/admin/inventario}" th:classappend="${#strings.startsWith(ruta, '/admin/inventario')} ? 'activo'"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> Inventario</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/caja}" th:classappend="${#strings.startsWith(ruta, '/admin/caja')} ? 'activo'"><i class="bi bi-cash-coin" aria-hidden="true"></i> Caja</a>
+    </th:block>
+    <th:block th:fragment="secundarios">
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/productos}" th:classappend="${#strings.startsWith(ruta, '/admin/productos')} ? 'activo'"><i class="bi bi-tag" aria-hidden="true"></i> Productos</a>
+        <a th:href="@{/admin/clientes}" th:classappend="${#strings.startsWith(ruta, '/admin/clientes')} ? 'activo'"><i class="bi bi-people" aria-hidden="true"></i> Clientes</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/enlaces}" th:classappend="${#strings.startsWith(ruta, '/admin/enlaces')} ? 'activo'"><i class="bi bi-link-45deg" aria-hidden="true"></i> Enlaces de redes</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/usuarios}" th:classappend="${#strings.startsWith(ruta, '/admin/usuarios')} ? 'activo'"><i class="bi bi-person-lock" aria-hidden="true"></i> Usuarios</a>
+    </th:block>
+</th:block>
+</body>
+</html>

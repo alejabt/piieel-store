@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:replace="~{fragmentos/panel :: pagina('Clientes', ~{::main})}">
+<body>
+<main id="contenido">
+    <div class="encabezado">
+        <h1>Clientes</h1>
+        <a class="btn btn-primary" th:href="@{/admin/clientes/nuevo}">Nuevo cliente</a>
+    </div>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+    <form class="d-flex gap-2 mb-3" method="get" th:action="@{/admin/clientes}" role="search">
+        <input class="form-control" type="search" name="buscar" aria-label="Buscar" placeholder="Nombre, empresa o celular" th:value="${buscar}">
+        <button class="btn btn-outline-primary">Buscar</button>
+    </form>
+    <div class="bloque">
+        <p class="m-0" th:if="${clientes.isEmpty()}" th:text="${buscar != null} ? 'Nadie coincide con esa búsqueda.' : 'Las clientas se registran solas al hacer su primer pedido.'"></p>
+        <ul class="lista">
+            <li th:each="c : ${clientes}">
+                <a class="fila" th:href="@{/admin/clientes/{id}(id=${c.id})}">
+                    <span class="cuerpo"><strong th:text="${c.nombre}"></strong>
+                        <small th:text="|${c.telefono}${c.empresa != null ? ' · ' + c.empresa : ''}${c.ciudad != null ? ' · ' + c.ciudad : ''}|"></small></span>
+                    <span class="derecha" th:if="${c.saldoFavor.signum() > 0}"><small>A favor</small><strong th:text="${@formato.pesos(c.saldoFavor)}"></strong></span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:fragment="pagina(titulo, contenido, guiones)">
+<head>
+    <th:block th:replace="~{fragmentos/comunes :: estilos}"></th:block>
+    <title th:text="${titulo} + ' · PiiEEL'">PiiEEL</title>
+    <meta name="description" content="PiiEEL, uniformes para profesionales de la salud. Elegancia en cada hilo.">
+</head>
+<body class="tienda">
+<a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+    <nav class="container" aria-label="Principal">
+        <a class="marca" th:href="@{/}">PiiEEL</a>
+        <a class="enlace" th:href="@{/catalogo}" th:classappend="${ruta == '/catalogo'} ? 'activo'">Uniformes</a>
+        <a class="enlace" th:href="@{/tallas}" th:classappend="${ruta == '/tallas'} ? 'activo'">Tallas</a>
+        <a class="bolsa" th:href="@{/carrito}"
+           th:attr="aria-label=|Carrito, ${unidadesCarrito ?: 0} prendas|">
+            <i class="bi bi-bag" aria-hidden="true"></i>
+            <span class="cuenta" th:if="${(unidadesCarrito ?: 0) > 0}" th:text="${unidadesCarrito}"></span>
+        </a>
+    </nav>
+</header>
+
+<main id="contenido" th:replace="${contenido}"></main>
+
+<footer class="pie">
+    <div class="container">
+        <p class="lema">Elegancia en cada hilo</p>
+        <p>
+            <a th:href="|https://wa.me/${whatsapp}|"><i class="bi bi-whatsapp" aria-hidden="true"></i> Escríbenos por WhatsApp</a>
+        </p>
+        <p>
+            <a th:href="@{/catalogo}">Uniformes</a>
+            <a th:href="@{/tallas}">Guía de tallas</a>
+            <a th:href="@{/admin}">Administrar</a>
+        </p>
+    </div>
+</footer>
+<th:block th:replace="${guiones}"></th:block>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es"
+      th:replace="~{fragmentos/tienda :: pagina('Uniformes', ~{::main}, ~{::script})}">
+<body>
+<main id="contenido" class="container catalogo">
+    <h1 th:text="${linea ?: 'Uniformes'}"></h1>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+
+    <div class="filtros">
+        <nav class="opciones" aria-label="Línea">
+            <a th:href="@{/catalogo(talla=${talla}, descuento=${descuento ? true : null}, orden=${orden})}"
+               th:attr="aria-current=${linea == null} ? 'true'">Todas</a>
+            <a th:each="l : ${lineas}" th:text="${l.nombre}"
+               th:href="@{/catalogo(linea=${l.nombre}, talla=${talla}, descuento=${descuento ? true : null}, orden=${orden})}"
+               th:attr="aria-current=${linea == l.nombre} ? 'true'"></a>
+        </nav>
+        <form th:action="@{/catalogo}" method="get" data-autoenviar>
+            <input type="hidden" name="linea" th:if="${linea}" th:value="${linea}">
+            <label>Talla
+                <select class="form-select" name="talla">
+                    <option value="">Todas</option>
+                    <option th:each="t : ${tallas}" th:value="${t.nombre}" th:text="${t.nombre}"
+                            th:selected="${t.nombre == talla}"></option>
+                </select>
+            </label>
+            <label>Ordenar por
+                <select class="form-select" name="orden">
+                    <option value="">Nombre</option>
+                    <option value="precio_asc" th:selected="${orden == 'precio_asc'}">Menor precio</option>
+                    <option value="precio_desc" th:selected="${orden == 'precio_desc'}">Mayor precio</option>
+                    <option value="recientes" th:selected="${orden == 'recientes'}">Más nuevos</option>
+                </select>
+            </label>
+            <label class="casilla">
+                <input class="form-check-input" type="checkbox" name="descuento" value="true" th:checked="${descuento}">
+                Con 5 % dto
+            </label>
+            <noscript><button class="btn btn-outline-primary">Filtrar</button></noscript>
+        </form>
+    </div>
+
+    <div class="cuadricula" th:if="${!productos.isEmpty()}">
+        <th:block th:each="p : ${productos}">
+            <a th:replace="~{fragmentos/tarjeta :: producto(${p})}"></a>
+        </th:block>
+    </div>
+    <div class="vacio" th:if="${productos.isEmpty()}">
+        <p>No hay uniformes con esos filtros. Si no ves tu talla, la podemos hacer por encargo.</p>
+        <a class="btn btn-outline-primary" th:href="@{/catalogo}">Ver todos los uniformes</a>
+    </div>
+</main>
+<script th:src="@{/js/tienda.js}" defer></script>
+</body>
+</html>

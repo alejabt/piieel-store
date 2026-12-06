@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:replace="~{fragmentos/panel :: pagina('Prenda', ~{::main})}">
+<body>
+<main id="contenido">
+    <p class="mb-1"><a th:href="@{/admin/productos/{id}(id=${producto.id})}" th:text="${producto.nombre}"></a></p>
+    <div class="encabezado"><h1 th:text="${prendaId != null} ? 'Editar prenda' : 'Agregar prenda'"></h1></div>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+
+    <form class="bloque formulario dos" method="post"
+          th:action="${prendaId != null} ? @{/admin/productos/{id}/prendas/{v}(id=${producto.id}, v=${prendaId})} : @{/admin/productos/{id}/prendas(id=${producto.id})}">
+        <input type="hidden" name="productoId" th:value="${producto.id}">
+        <label>Color
+            <input class="form-control" name="color" required maxlength="60" list="colores-usados" th:value="${form.color}">
+            <datalist id="colores-usados"><option th:each="c : ${producto.colores}" th:value="${c.color}"></option></datalist>
+            <small>Escríbelo igual en todas las tallas, para que se agrupen.</small>
+        </label>
+        <label>Modelo o detalle
+            <input class="form-control" name="descripcion" maxlength="200" th:value="${form.descripcion}" placeholder="Cuello militar, jogger...">
+        </label>
+        <label>Pieza
+            <select class="form-select" name="pieza" id="pieza">
+                <option th:each="o : ${ {'CONJUNTO','BLUSA','PANTALON'} }" th:value="${o}" th:text="${@formato.nombre(o)}" th:selected="${o == form.pieza}"></option>
+            </select>
+        </label>
+        <label>Tela
+            <select class="form-select" name="tela">
+                <option th:each="o : ${ {'ESTANDAR','PREMIUM'} }" th:value="${o}" th:text="${@formato.nombre(o)}" th:selected="${o == form.tela}"></option>
+            </select>
+        </label>
+        <label id="campo-blusa">Talla de la blusa
+            <select class="form-select" name="tallaBlusaId">
+                <option value="">Elige</option>
+                <option th:each="t : ${tallas}" th:value="${t.id}" th:text="${t.nombre}" th:selected="${t.id == form.tallaBlusaId}"></option>
+            </select>
+        </label>
+        <label id="campo-pantalon">Talla del pantalón
+            <select class="form-select" name="tallaPantalonId">
+                <option value="">La misma de la blusa</option>
+                <option th:each="t : ${tallas}" th:value="${t.id}" th:text="${t.nombre}" th:selected="${t.id == form.tallaPantalonId}"></option>
+            </select>
+        </label>
+        <label>Género
+            <select class="form-select" name="genero">
+                <option th:each="o : ${ {'MUJER','HOMBRE'} }" th:value="${o}" th:text="${@formato.nombre(o)}" th:selected="${o == form.genero}"></option>
+            </select>
+        </label>
+        <label>Origen
+            <select class="form-select" name="origen">
+                <option th:each="o : ${ {'PROPIO','REVENTA'} }" th:value="${o}" th:text="${@formato.nombre(o)}" th:selected="${o == form.origen}"></option>
+            </select>
+        </label>
+        <label>Precio de venta
+            <input class="form-control" name="precio" type="number" min="1" step="any" inputmode="numeric" required th:value="${@formato.numero(form.precio)}">
+        </label>
+        <label>Costo
+            <input class="form-control" name="costo" type="number" min="0" step="any" inputmode="numeric" th:value="${@formato.numero(form.costo)}">
+            <small>Sirve para calcular la ganancia. No se muestra en la tienda.</small>
+        </label>
+        <label>Unidades
+            <input class="form-control" name="stock" type="number" min="0" inputmode="numeric" required th:value="${form.stock}">
+        </label>
+        <label>Avisar cuando queden
+            <input class="form-control" name="stockMinimo" type="number" min="0" inputmode="numeric" required th:value="${form.stockMinimo}">
+        </label>
+        <div class="botones ancho"><button class="btn btn-primary">Guardar</button></div>
+    </form>
+    <form method="post" th:if="${prendaId != null}" data-confirmar="¿Eliminar esta prenda del inventario?"
+          th:action="@{/admin/productos/{id}/prendas/{v}/eliminar(id=${producto.id}, v=${prendaId})}">
+        <button class="btn btn-outline-danger">Eliminar prenda</button>
+    </form>
+</main>
+</body>
+</html>

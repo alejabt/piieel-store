@@ -17,5 +17,6 @@
         <module>usuarios-service</module>
         <module>catalogo-service</module>
         <module>ventas-service</module>
+        <module>web</module>
     </modules>
 </project>

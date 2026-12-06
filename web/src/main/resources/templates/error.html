@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es"
+      th:replace="~{fragmentos/tienda :: pagina('Algo no salió bien', ~{::main}, ~{})}">
+<body>
+<main id="contenido" class="container angosto enviado">
+    <h1 th:text="${status == 404} ? 'No encontramos esta página' : (${status == 503} ? 'Volvemos en un momento' : 'Algo no salió bien')"></h1>
+    <p th:text="${mensaje ?: (status == 404 ? 'Puede que el enlace haya cambiado.' : 'Intenta de nuevo en unos minutos.')}"></p>
+    <a class="btn btn-primary" th:href="@{/catalogo}">Ver uniformes</a>
+</main>
+</body>
+</html>

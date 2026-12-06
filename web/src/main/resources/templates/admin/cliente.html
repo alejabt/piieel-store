@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es"
+      th:replace="~{fragmentos/panel :: pagina(${cliente != null ? cliente.nombre : 'Nuevo cliente'}, ~{::main})}">
+<body>
+<main id="contenido">
+    <p class="mb-1"><a th:href="@{/admin/clientes}">Clientes</a></p>
+    <div class="encabezado">
+        <h1 th:text="${cliente != null ? cliente.nombre : 'Nuevo cliente'}"></h1>
+        <a class="btn btn-whatsapp" th:if="${cliente != null}" target="_blank" rel="noopener" th:href="${@formato.whatsapp(cliente.telefono)}"><i class="bi bi-whatsapp" aria-hidden="true"></i> Escribirle</a>
+    </div>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+    <p th:if="${cliente != null and cliente.saldoFavor.signum() > 0}">Tiene <strong th:text="${@formato.pesos(cliente.saldoFavor)}"></strong> a favor para su próximo pedido.</p>
+    <form class="bloque formulario dos" method="post" th:action="${cliente != null} ? @{/admin/clientes/{id}(id=${cliente.id})} : @{/admin/clientes}">
+        <label>Nombre <input class="form-control" name="nombre" required maxlength="120" th:value="${form.nombre}"></label>
+        <label>Celular <input class="form-control" name="telefono" type="tel" required maxlength="20" th:value="${form.telefono}"></label>
+        <label>Tipo
+            <select class="form-select" name="tipo">
+                <option value="PERSONA">Persona</option>
+                <option value="EMPRESA" th:selected="${form.tipo == 'EMPRESA'}">Empresa</option>
+            </select>
+        </label>
+        <label>Empresa <input class="form-control" name="empresa" maxlength="120" th:value="${form.empresa}"></label>
+        <label>Ciudad <input class="form-control" name="ciudad" maxlength="80" th:value="${form.ciudad}"></label>
+        <label>Dirección <input class="form-control" name="direccion" maxlength="200" th:value="${form.direccion}"></label>
+        <div class="botones ancho"><button class="btn btn-primary">Guardar</button></div>
+    </form>
+</main>
+</body>
+</html>

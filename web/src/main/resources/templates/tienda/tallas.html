@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es"
+      th:replace="~{fragmentos/tienda :: pagina('Guía de tallas', ~{::main}, ~{})}">
+<body>
+<main id="contenido" class="container angosto guia-tallas">
+    <h1>Guía de tallas</h1>
+    <p>Mídete con una cinta métrica, sin apretar, y busca tus medidas en la tabla. Están en centímetros.</p>
+    <div class="tabla-ancha">
+        <table class="table">
+            <thead><tr><th scope="col">Talla</th><th scope="col">Busto</th><th scope="col">Cintura</th><th scope="col">Cadera</th></tr></thead>
+            <tbody>
+            <tr th:each="m : ${medidas}">
+                <th scope="row" th:text="${m.talla}"></th>
+                <td th:text="${m.busto}"></td><td th:text="${m.cintura}"></td><td th:text="${m.cadera}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p><small>Son medidas de referencia y pueden variar un poco según el modelo.</small></p>
+
+    <h2>Cómo medirte</h2>
+    <dl>
+        <dt>Busto</dt><dd>Alrededor de la parte más ancha del pecho.</dd>
+        <dt>Cintura</dt><dd>En la parte más angosta del torso, un poco arriba del ombligo.</dd>
+        <dt>Cadera</dt><dd>Alrededor de la parte más ancha, con los pies juntos.</dd>
+    </dl>
+
+    <h2>¿Blusa y pantalón en tallas distintas?</h2>
+    <p>También se puede. Escríbenos y lo hacemos por encargo.</p>
+    <a class="btn btn-whatsapp" th:href="|https://wa.me/${whatsapp}?text=Hola%20PiiEEL%2C%20necesito%20ayuda%20con%20mi%20talla|">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i> Preguntar por mi talla
+    </a>
+</main>
+</body>
+</html>

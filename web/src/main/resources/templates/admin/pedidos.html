@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:replace="~{fragmentos/panel :: pagina('Pedidos', ~{::main})}">
+<body>
+<main id="contenido">
+    <div class="encabezado">
+        <h1>Pedidos</h1>
+        <a class="btn btn-primary" th:href="@{/admin/pedidos/nuevo}">Registrar venta</a>
+    </div>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+    <nav class="pestanas" aria-label="Estado">
+        <a th:href="@{/admin/pedidos(desde=${desde}, hasta=${hasta})}" th:attr="aria-current=${estado == null} ? 'true'">Todos</a>
+        <a th:each="e : ${estados}" th:href="@{/admin/pedidos(estado=${e}, desde=${desde}, hasta=${hasta})}"
+           th:attr="aria-current=${estado == e} ? 'true'" th:text="${@formato.nombre(e)}"></a>
+    </nav>
+    <form class="d-flex flex-wrap gap-2 mb-3 align-items-end" method="get" th:action="@{/admin/pedidos}">
+        <input type="hidden" name="estado" th:if="${estado}" th:value="${estado}">
+        <label class="flex-fill">Desde <input class="form-control" type="date" name="desde" th:value="${desde}"></label>
+        <label class="flex-fill">Hasta <input class="form-control" type="date" name="hasta" th:value="${hasta}"></label>
+        <button class="btn btn-outline-primary">Filtrar</button>
+    </form>
+    <div class="bloque">
+        <p class="m-0" th:if="${pedidos.isEmpty()}">No hay pedidos con estos filtros.</p>
+        <ul class="lista">
+            <li th:each="p : ${pedidos}">
+                <a class="fila" th:href="@{/admin/pedidos/{id}(id=${p.id})}">
+                    <span class="cuerpo"><strong th:text="${p.clienteNombre}"></strong>
+                        <small th:text="|${p.codigo} · ${@formato.fecha(p.fecha)} · ${@formato.nombre(p.canal)}|"></small>
+                        <span><span class="estado" th:classappend="${p.estado}" th:text="${@formato.nombre(p.estado)}"></span>
+                            <span class="estado encargo" th:if="${p.tipo == 'ENCARGO'}">Por encargo</span></span></span>
+                    <span class="derecha"><strong th:text="${@formato.pesos(p.total)}"></strong>
+                        <small th:if="${p.saldo.signum() > 0 and p.estado != 'CANCELADO'}" th:text="|Debe ${@formato.pesos(p.saldo)}|"></small></span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</main>
+</body>
+</html>

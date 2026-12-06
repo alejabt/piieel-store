@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:replace="~{fragmentos/panel :: pagina('Inicio', ~{::main})}">
+<body>
+<main id="contenido">
+    <div class="encabezado">
+        <h1>Inicio</h1>
+        <a class="btn btn-primary" th:href="@{/admin/pedidos/nuevo}">Registrar venta</a>
+    </div>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+
+    <div class="cifras">
+        <div class="cifra principal"><span>Ventas de hoy</span><strong th:text="${@formato.pesos(panel.ventasDia)}"></strong></div>
+        <div class="cifra"><span>Ventas del mes</span><strong th:text="${@formato.pesos(panel.ventasMes)}"></strong></div>
+        <div class="cifra"><span>Ganancia del mes</span><strong th:text="${@formato.pesos(panel.gananciaMes)}"></strong>
+            <small th:if="${panel.unidadesSinCosto > 0}"
+                   th:text="${panel.unidadesSinCosto == 1} ? 'Falta el costo de 1 prenda vendida' : |Falta el costo de ${panel.unidadesSinCosto} prendas vendidas|"></small></div>
+        <a class="cifra" th:href="@{/admin/pedidos(estado='PENDIENTE')}"><span>Pedidos por confirmar</span><strong th:text="${panel.pedidosPendientes}"></strong></a>
+    </div>
+
+    <div class="columnas">
+        <div>
+            <section class="bloque">
+                <h2>Separados que vencen pronto</h2>
+                <p class="m-0" th:if="${panel.separadosPorVencer.isEmpty()}">Ninguno vence en los próximos 7 días.</p>
+                <ul class="lista">
+                    <li th:each="p : ${panel.separadosPorVencer}">
+                        <a class="fila" th:href="@{/admin/pedidos/{id}(id=${p.id})}">
+                            <span class="cuerpo"><strong th:text="${p.clienteNombre}"></strong>
+                                <small th:text="|${p.codigo}, vence el ${@formato.dia(p.fechaLimiteSeparado)}|"></small></span>
+                            <span class="derecha"><small>Debe</small><strong th:text="${@formato.pesos(p.saldo)}"></strong></span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+            <section class="bloque">
+                <h2>Lo más vendido del mes</h2>
+                <p class="m-0" th:if="${panel.masVendidos.isEmpty()}">Aquí aparecerán los modelos cuando haya ventas pagadas este mes.</p>
+                <ul class="lista">
+                    <li class="fila" th:each="m : ${panel.masVendidos}">
+                        <span class="cuerpo" th:text="${m.producto}"></span>
+                        <strong th:text="${m.unidades}"></strong>
+                    </li>
+                </ul>
+            </section>
+        </div>
+        <section class="bloque">
+            <h2>Poco stock <small class="fs-6" th:if="${!panel.stockBajo.isEmpty()}" th:text="|${panel.stockBajo.size()} prendas|"></small></h2>
+            <p class="m-0" th:if="${!panel.stockBajoDisponible}">No pudimos consultar el inventario. Recarga en un momento.</p>
+            <p class="m-0" th:if="${panel.stockBajoDisponible and panel.stockBajo.isEmpty()}">Todas las prendas tienen stock suficiente.</p>
+            <ul class="lista">
+                <li class="fila" th:each="s, n : ${panel.stockBajo}" th:if="${n.index < 12}">
+                    <span class="cuerpo"><span th:text="${s.producto}"></span><small th:text="|${s.color}, talla ${s.talla}|"></small></span>
+                    <span class="estado" th:classappend="${s.stock == 0} ? 'alerta' : 'encargo'"
+                          th:text="${s.stock == 0} ? 'Agotada' : (${s.stock == 1} ? 'Queda 1' : |Quedan ${s.stock}|)"></span>
+                </li>
+            </ul>
+            <a class="btn btn-outline-primary mt-2" th:href="@{/admin/inventario}" th:if="${!panel.stockBajo.isEmpty()}">Ir al inventario</a>
+        </section>
+    </div>
+</main>
+</body>
+</html>

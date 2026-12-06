@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es"
+      th:replace="~{fragmentos/tienda :: pagina('Uniformes para la salud', ~{::main}, ~{})}">
+<body>
+<main id="contenido">
+    <section class="portada">
+        <div class="container">
+            <div class="texto">
+                <h1>Elegancia en cada hilo</h1>
+                <p>Uniformes para quienes cuidan a otros. Llévate el que ya está listo o pídelo por encargo en tu talla.</p>
+                <a class="btn btn-primary btn-lg" th:href="@{/catalogo}">Ver uniformes</a>
+            </div>
+            <div class="percha" aria-hidden="true">
+                <svg th:replace="~{fragmentos/comunes :: uniforme('Palo de rosa')}"></svg>
+                <svg th:replace="~{fragmentos/comunes :: uniforme('Verde petróleo')}"></svg>
+                <svg th:replace="~{fragmentos/comunes :: uniforme('Fucsia con negro')}"></svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="container linea" th:each="linea : ${lineas}" th:with="productos=${porLinea.get(linea.id)}"
+             th:if="${porLinea.get(linea.id) != null}">
+        <div class="titulo">
+            <div>
+                <h2 th:text="${linea.nombre}"></h2>
+                <p th:text="${linea.descripcion}"></p>
+            </div>
+            <a th:href="@{/catalogo(linea=${linea.nombre})}"
+               th:text="${productos.size() > 1} ? |Ver los ${productos.size()} modelos| : 'Ver el modelo'"></a>
+        </div>
+        <div class="riel">
+            <th:block th:each="p, n : ${productos}" th:if="${n.index < 4}">
+                <a th:replace="~{fragmentos/tarjeta :: producto(${p})}"></a>
+            </th:block>
+        </div>
+    </section>
+
+    <section class="container separar">
+        <h2>Sepáralo con la mitad</h2>
+        <p>Abonas el 50 % y tienes un mes para completar el pago y recogerlo. Recibimos efectivo y Bancolombia,
+            y enviamos por Interrapidísimo.</p>
+        <a class="btn btn-outline-primary" th:href="@{/tallas}">Encuentra tu talla</a>
+    </section>
+</main>
+</body>
+</html>

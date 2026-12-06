@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:replace="~{fragmentos/panel :: pagina('Caja', ~{::main})}">
+<body>
+<main id="contenido">
+    <div class="encabezado"><h1>Caja</h1></div>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+    <div class="cifras">
+        <div class="cifra principal"><span>Saldo total</span><strong th:text="${@formato.pesos(resumen.saldoTotal)}"></strong></div>
+        <div class="cifra"><span>Efectivo</span><strong th:text="${@formato.pesos(resumen.saldoEfectivo)}"></strong></div>
+        <div class="cifra"><span>Bancolombia</span><strong th:text="${@formato.pesos(resumen.saldoBancolombia)}"></strong></div>
+        <div class="cifra"><span th:text="${#strings.capitalize(@formato.mes(mes))}"></span>
+            <small class="positivo" th:text="|Entró ${@formato.pesos(resumen.ingresosMes)}|"></small>
+            <small class="negativo" th:text="|Salió ${@formato.pesos(resumen.egresosMes)}|"></small></div>
+    </div>
+
+    <div class="columnas">
+        <section class="bloque">
+            <div class="encabezado">
+                <h2 class="m-0" th:text="|Movimientos de ${@formato.mes(mes)}|"></h2>
+                <span><a th:href="@{/admin/caja(mes=${anterior})}">Mes anterior</a>
+                    <a class="ms-3" th:if="${siguiente}" th:href="@{/admin/caja(mes=${siguiente})}">Mes siguiente</a></span>
+            </div>
+            <p class="m-0" th:if="${movimientos.isEmpty()}">No hubo movimientos este mes.</p>
+            <ul class="lista">
+                <li class="fila" th:each="m : ${movimientos}">
+                    <span class="cuerpo"><span th:text="${m.concepto}"></span>
+                        <small th:text="|${@formato.nombre(m.tipo == 'INGRESO' or m.tipo == 'BASE' ? m.tipo : m.categoria)} · ${@formato.nombre(m.medio)} · ${@formato.fecha(m.fecha)}|"></small></span>
+                    <strong class="derecha" th:classappend="${m.tipo == 'EGRESO'} ? 'negativo' : 'positivo'"
+                            th:text="|${m.tipo == 'EGRESO' ? '-' : '+'}${@formato.pesos(m.valor)}|"></strong>
+                    <form method="post" th:if="${m.pagoId == null}" th:action="@{/admin/caja/{id}/eliminar(id=${m.id})}"
+                          th:attr="data-confirmar=|¿Eliminar &quot;${m.concepto}&quot; de la caja?|">
+                        <button class="btn btn-sm btn-link text-danger" aria-label="Eliminar movimiento"><i class="bi bi-trash" aria-hidden="true"></i></button>
+                    </form>
+                </li>
+            </ul>
+        </section>
+
+        <section class="bloque">
+            <h2>Registrar gasto</h2>
+            <form class="formulario" method="post" th:action="@{/admin/caja}">
+                <label>¿En qué?
+                    <select class="form-select" name="categoria">
+                        <option th:each="c : ${categorias}" th:value="${c}" th:text="${@formato.nombre(c)}" th:selected="${c == form.categoria}"></option>
+                    </select>
+                </label>
+                <label>Concepto <input class="form-control" name="concepto" required maxlength="200" placeholder="10 metros de tela azul" th:value="${form.concepto}"></label>
+                <label>Valor <input class="form-control" name="valor" type="number" min="1" step="any" inputmode="numeric" required th:value="${@formato.numero(form.valor)}"></label>
+                <label>Sale de
+                    <select class="form-select" name="medio">
+                        <option value="EFECTIVO">Efectivo</option>
+                        <option value="BANCOLOMBIA" th:selected="${form.medio == 'BANCOLOMBIA'}">Bancolombia</option>
+                    </select>
+                </label>
+                <label>Fecha <input class="form-control" name="fecha" type="date" th:max="${hoy}" th:value="${form.fecha ?: hoy}"></label>
+                <label>Tipo de movimiento
+                    <select class="form-select" name="tipo">
+                        <option value="EGRESO">Gasto</option>
+                        <option value="INGRESO" th:selected="${form.tipo == 'INGRESO'}">Ingreso que no es de un pedido</option>
+                    </select>
+                </label>
+                <div class="botones"><button class="btn btn-primary">Guardar</button></div>
+                <small>Los pagos de los pedidos entran solos a la caja.</small>
+            </form>
+        </section>
+    </div>
+</main>
+</body>
+</html>

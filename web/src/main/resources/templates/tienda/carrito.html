@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es"
+      th:replace="~{fragmentos/tienda :: pagina('Tu carrito', ~{::main}, ~{::script})}">
+<body>
+<main id="contenido" class="container carrito">
+    <h1>Tu carrito</h1>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+
+    <div class="vacio" th:if="${lineas.isEmpty()}">
+        <p>Todavía no has elegido ningún uniforme.</p>
+        <a class="btn btn-primary" th:href="@{/catalogo}">Ver uniformes</a>
+    </div>
+
+    <div class="dos-columnas" th:if="${!lineas.isEmpty()}">
+        <section>
+            <article class="renglon" th:each="l : ${lineas}">
+                <a class="retrato" th:href="@{/producto/{id}(id=${l.productoId})}" tabindex="-1" aria-hidden="true">
+                    <th:block th:replace="~{fragmentos/comunes :: foto(${l.imagen}, ${l.color}, '')}"></th:block>
+                </a>
+                <div class="datos">
+                    <h2><a th:href="@{/producto/{id}(id=${l.productoId})}" th:text="${l.nombre}"></a></h2>
+                    <p><span th:text="|${l.color}, talla ${l.talla}|"></span>
+                        <small th:if="${!l.detalle.isEmpty()}" th:text="${l.detalle}"></small></p>
+                    <p class="bordado" th:if="${l.personalizacion}" th:text="|Bordado: ${l.personalizacion}|"></p>
+                    <p><span class="estado encargo" th:if="${l.porEncargo}">Por encargo</span></p>
+                    <div class="acciones">
+                        <form th:action="@{/carrito/{n}/cantidad(n=${l.numero})}" method="post" data-autoenviar>
+                            <label class="visually-hidden" th:for="|cantidad-${l.numero}|">Cantidad</label>
+                            <input class="form-control" type="number" name="cantidad" min="1" max="50" required
+                                   inputmode="numeric" th:id="|cantidad-${l.numero}|" th:value="${l.cantidad}">
+                            <noscript><button class="btn btn-sm btn-outline-primary">Cambiar</button></noscript>
+                        </form>
+                        <form th:action="@{/carrito/{n}/quitar(n=${l.numero})}" method="post">
+                            <button class="btn btn-link">Quitar</button>
+                        </form>
+                        <strong class="valor" th:text="${@formato.pesos(l.total)}"></strong>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <form class="caja-datos" id="datos" th:action="@{/carrito/enviar}" method="post" data-unico>
+            <dl class="cuentas">
+                <div th:if="${descuento.signum() > 0}"><dt>Descuento</dt><dd th:text="|-${@formato.pesos(descuento)}|"></dd></div>
+                <div class="total"><dt>Total</dt><dd th:text="${@formato.pesos(total)}"></dd></div>
+            </dl>
+
+            <fieldset class="modalidad">
+                <legend>¿Cómo lo quieres pagar?</legend>
+                <label>
+                    <input class="form-check-input" type="radio" name="modalidad" value="SEPARAR"
+                           th:checked="${compra.modalidad != 'COMPLETO'}">
+                    <span><strong>Separar con la mitad</strong>
+                        <small th:text="|Abonas ${@formato.pesos(mitad)} y tienes un mes para completar el pago|"></small></span>
+                </label>
+                <label>
+                    <input class="form-check-input" type="radio" name="modalidad" value="COMPLETO"
+                           th:checked="${compra.modalidad == 'COMPLETO'}">
+                    <span><strong>Pagar completo</strong> <small th:text="${@formato.pesos(total)}"></small></span>
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Tus datos</legend>
+                <label>Nombre
+                    <input class="form-control" name="nombre" required maxlength="120" autocomplete="name"
+                           th:value="${compra.nombre}" th:classappend="${campos['cliente.nombre']} ? 'is-invalid'">
+                    <span class="invalid-feedback" th:text="${campos['cliente.nombre']}"></span>
+                </label>
+                <label>Celular
+                    <input class="form-control" name="telefono" type="tel" required maxlength="20" autocomplete="tel"
+                           pattern="\+?[0-9 \(\)\-]{7,20}" title="Solo números"
+                           th:value="${compra.telefono}" th:classappend="${campos['cliente.telefono']} ? 'is-invalid'">
+                    <span class="invalid-feedback" th:text="${campos['cliente.telefono']}"></span>
+                </label>
+                <label>Ciudad
+                    <input class="form-control" name="ciudad" required maxlength="80" autocomplete="address-level2"
+                           th:value="${compra.ciudad}">
+                </label>
+                <label>Dirección
+                    <input class="form-control" name="direccion" maxlength="200" autocomplete="street-address"
+                           th:value="${compra.direccion}">
+                    <small>Si lo vas a recoger, déjala vacía.</small>
+                </label>
+            </fieldset>
+
+            <button class="btn btn-whatsapp btn-lg w-100">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i> Enviar pedido por WhatsApp
+            </button>
+            <small class="d-block mt-2">Se abre WhatsApp con el resumen escrito. El pago se coordina por ahí.</small>
+        </form>
+    </div>
+</main>
+<script th:src="@{/js/tienda.js}" defer></script>
+</body>
+</html>

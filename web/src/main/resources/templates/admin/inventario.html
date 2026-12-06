@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="es"
+      th:replace="~{fragmentos/panel :: pagina('Inventario', ~{::main})}">
+<body>
+<main id="contenido">
+    <div class="encabezado">
+        <div><h1>Inventario</h1><p><span id="total-unidades" th:text="${unidades}"></span> unidades de este modelo</p></div>
+        <a class="btn btn-outline-primary" sec:authorize="hasRole('ADMIN')" th:if="${elegido != null}"
+           th:href="@{/admin/productos/{id}/prendas/nueva(id=${elegido})}">Agregar prenda</a>
+    </div>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+    <form method="get" th:action="@{/admin/inventario}" class="mb-3">
+        <label class="w-100">Modelo
+            <select class="form-select" name="producto" data-autoenviar>
+                <option th:each="p : ${productos}" th:value="${p.id}" th:selected="${p.id == elegido}"
+                        th:text="|${p.nombre} · ${p.linea.nombre} (${p.stockTotal})|"></option>
+            </select>
+        </label>
+        <noscript><button class="btn btn-primary mt-2">Ver</button></noscript>
+    </form>
+    <div class="bloque">
+        <p class="m-0" th:if="${filas.isEmpty()}">Este modelo todavía no tiene prendas.</p>
+        <table class="inventario" th:unless="${filas.isEmpty()}">
+            <thead><tr><th scope="col" class="text-start">Color</th><th scope="col" th:each="t : ${tallas}" th:text="${t}"></th></tr></thead>
+            <tbody>
+            <tr th:each="f : ${filas}">
+                <th scope="row"><span class="muestra" th:style="${@colores.estilo(f.color)}"></span> <span th:text="${f.color}"></span>
+                    <small th:text="${f.detalle}"></small></th>
+                <td th:each="t : ${tallas}" th:with="prendas=${f.porTalla.get(t)}" th:classappend="${prendas == null} ? 'sin'" th:attr="data-talla=${t}">
+                    <span class="contador" th:each="v : ${prendas}" th:attr="data-variante=${v.id}"
+                          th:classappend="${v.stock == 0} ? 'agotado' : (${v.stock <= v.stockMinimo} ? 'bajo')">
+                        <button type="button" data-cambio="-1" th:disabled="${v.stock == 0}" th:attr="aria-label=|Quitar una ${f.color} ${t}|">−</button>
+                        <output th:text="${v.stock}"></output>
+                        <button type="button" data-cambio="1" th:attr="aria-label=|Agregar una ${f.color} ${t}|">+</button>
+                    </span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

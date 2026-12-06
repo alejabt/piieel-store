@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es"
+      th:replace="~{fragmentos/tienda :: pagina(${producto.nombre}, ~{::main}, ~{::script})}">
+<body>
+<main id="contenido" class="container ficha" th:with="primero=${producto.colores.isEmpty() ? null : producto.colores[0]}">
+    <div class="galeria">
+        <div class="retrato principal" id="foto-principal">
+            <img id="foto" alt="" hidden>
+            <svg th:replace="~{fragmentos/comunes :: uniforme(${primero?.color})}"></svg>
+            <span class="etiqueta" th:if="${producto.descuentoPct > 0}" th:text="|${producto.descuentoPct} % dto|"></span>
+        </div>
+        <p class="nota-dibujo" id="nota-dibujo">Dibujo de referencia. Pídenos la foto por WhatsApp.</p>
+        <div class="miniaturas" id="miniaturas"></div>
+    </div>
+
+    <div class="compra">
+        <a class="volver" th:href="@{/catalogo(linea=${producto.linea.nombre})}" th:text="|Línea ${producto.linea.nombre}|"></a>
+        <h1 th:text="${producto.nombre}"></h1>
+        <p class="precio-ficha" aria-live="polite"><strong id="precio" th:text="${@formato.pesos(producto.precioDesdeFinal)}"></strong> <s id="precio-antes" hidden></s></p>
+        <p th:if="${producto.descripcion}" th:text="${producto.descripcion}"></p>
+
+        <form th:if="${primero != null}" th:action="@{/carrito}" method="post" id="form-compra">
+            <input type="hidden" name="productoId" th:value="${producto.id}">
+            <input type="hidden" name="varianteId" id="varianteId">
+            <input type="hidden" name="talla" id="tallaEncargo">
+
+            <fieldset>
+                <legend>Color: <span id="nombre-color" th:text="${primero.color}"></span></legend>
+                <div class="colores">
+                    <button type="button" class="color" th:each="c, n : ${producto.colores}" th:attr="data-color=${c.color}"
+                            th:data-c1="${@colores.principal(c.color)}" th:data-c2="${@colores.secundario(c.color)}"
+                            th:title="${c.color}" th:aria-label="${c.color}" aria-pressed="false">
+                        <th:block th:replace="~{fragmentos/comunes :: foto(${c.imagenes.isEmpty() ? null : c.imagenes[0].archivo}, ${c.color}, '')}"></th:block>
+                    </button>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Tela</legend>
+                <div class="opciones" id="telas"></div>
+            </fieldset>
+
+            <fieldset id="grupo-modelos">
+                <legend>Modelo</legend>
+                <div class="opciones" id="modelos"></div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Talla <a class="guia" th:href="@{/tallas}" target="_blank">Guía de tallas</a></legend>
+                <div class="opciones tallas-ficha" id="tallas"></div>
+                <p class="leyenda"><span class="punteada"></span> Las de línea punteada se hacen por encargo</p>
+            </fieldset>
+
+            <div class="extra">
+                <label>Cantidad
+                    <input class="form-control" type="number" name="cantidad" id="cantidad" value="1" min="1" max="50"
+                           inputmode="numeric" required>
+                </label>
+                <label class="crece">Bordado (opcional)
+                    <input class="form-control" name="personalizacion" maxlength="200" placeholder="Nombre, profesión o logo">
+                </label>
+            </div>
+            <p class="disponibilidad" id="disponibilidad" aria-live="polite"></p>
+            <button class="btn btn-primary btn-lg w-100" id="boton-compra" disabled>Elige tu talla</button>
+        </form>
+        <noscript><p class="alert alert-warning">Activa JavaScript para elegir color y talla, o escríbenos por WhatsApp.</p></noscript>
+        <p class="vacio" th:if="${primero == null}">Este modelo todavía no tiene prendas. Escríbenos por WhatsApp y te contamos.</p>
+
+        <aside class="aviso-separar">
+            <strong>¿Lo quieres separar?</strong>
+            Abonas la mitad y tienes un mes para recogerlo.
+        </aside>
+    </div>
+</main>
+<script type="application/json" id="datos-producto" th:inline="javascript">{"producto": [[${producto}]], "tallas": [[${tallas}]]}</script>
+<script th:src="@{/js/tienda.js}" defer></script>
+</body>
+</html>

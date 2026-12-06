@@ -2,6 +2,10 @@
 #   copy .env.example .env        (solo la primera vez)
 #   docker compose up --build
 # Las claves salen del archivo .env, que no se sube a GitHub.
+#
+# Solo se publican el gateway (8080) y la web (8090). Los demás puertos están comentados con la nota
+# "solo para pruebas": quítales el # para entrar a Eureka, Swagger o MySQL desde tu PC.
+# No los abras en un servidor: los servicios confían en que el gateway ya revisó los permisos.
 
 services:
   mysql:
@@ -12,8 +16,8 @@ services:
       MYSQL_USER: ${DB_USER}
       MYSQL_PASSWORD: ${DB_PASSWORD}
       TZ: America/Bogota
-    ports:
-      - "3308:3306"   # 3308 en tu PC para no chocar con XAMPP (3307) ni con el otro MySQL (3306)
+    # ports:   # solo para pruebas
+    #   - "3308:3306"   # 3308 en tu PC para no chocar con XAMPP (3307) ni con el otro MySQL (3306)
     volumes:
       - mysql-data:/var/lib/mysql
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
@@ -26,8 +30,8 @@ services:
   eureka-server:
     build: ./eureka-server
     container_name: piieel-eureka
-    ports:
-      - "8761:8761"
+    # ports:   # solo para pruebas
+    #   - "8761:8761"
 
   gateway-service:
     build: ./gateway-service
@@ -54,8 +58,8 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       EUREKA_URL: http://eureka-server:8761/eureka
-    ports:
-      - "8081:8081"
+    # ports:   # solo para pruebas
+    #   - "8081:8081"
     depends_on:
       mysql:
         condition: service_healthy
@@ -78,8 +82,8 @@ services:
       TIENDA_URL: ${TIENDA_URL}
       ENLACES_URL: ${ENLACES_URL}
       EUREKA_URL: http://eureka-server:8761/eureka
-    ports:
-      - "8082:8082"
+    # ports:   # solo para pruebas
+    #   - "8082:8082"
     volumes:
       - fotos:/app/fotos
     depends_on:
@@ -99,13 +103,26 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       WHATSAPP_NUMERO: ${WHATSAPP_NUMERO}
       EUREKA_URL: http://eureka-server:8761/eureka
-    ports:
-      - "8083:8083"
+    # ports:   # solo para pruebas
+    #   - "8083:8083"
     depends_on:
       mysql:
         condition: service_healthy
       eureka-server:
         condition: service_started
+    restart: on-failure
+
+  web:
+    build: ./web
+    container_name: piieel-web
+    environment:
+      TZ: America/Bogota
+      GATEWAY_URL: http://gateway-service:8080
+      WHATSAPP_NUMERO: ${WHATSAPP_NUMERO}
+    ports:
+      - "8090:8090"
+    depends_on:
+      - gateway-service
     restart: on-failure
 
 volumes:

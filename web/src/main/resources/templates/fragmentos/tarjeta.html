@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<body>
+<a th:fragment="producto(p)" class="tarjeta" th:href="@{/producto/{id}(id=${p.id})}">
+    <span class="retrato">
+        <th:block th:replace="~{fragmentos/comunes :: foto(${p.imagen}, ${p.colores.isEmpty() ? null : p.colores[0]}, ${p.nombre})}"></th:block>
+        <span class="etiqueta" th:if="${p.descuentoPct > 0}" th:text="|${p.descuentoPct} % dto|"></span>
+    </span>
+    <span class="nombre" th:text="${p.nombre}"></span>
+    <span class="precio">
+        Desde <strong th:text="${@formato.pesos(p.precioDesdeFinal)}"></strong>
+        <s th:if="${p.descuentoPct > 0}" th:text="${@formato.pesos(p.precioDesde)}"></s>
+    </span>
+    <span class="muestras">
+        <span class="muestra" th:each="color, n : ${p.colores}" th:if="${n.index < 6}" th:style="${@colores.estilo(color)}"
+              th:title="${color}"></span>
+        <small th:if="${p.colores.size() > 6}" th:text="|+${p.colores.size() - 6}|"></small>
+    </span>
+    <small class="tallas" th:if="${!p.tallas.isEmpty()}" th:text="|Listo en ${#strings.listJoin(p.tallas, ', ')}|"></small>
+    <small class="tallas" th:if="${p.tallas.isEmpty()}">Por encargo</small>
+</a>
+</body>
+</html>

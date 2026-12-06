@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="es"
+      th:replace="~{fragmentos/panel :: pagina(${pedido.codigo}, ~{::main})}">
+<body>
+<main id="contenido" th:with="recibePagos=${pedido.estado == 'PENDIENTE' or pedido.estado == 'SEPARADO'}, abierto=${pedido.estado != 'ENTREGADO' and pedido.estado != 'CANCELADO'}">
+    <p class="mb-1"><a th:href="@{/admin/pedidos}">Pedidos</a></p>
+    <div class="encabezado">
+        <div>
+            <h1 th:text="${pedido.codigo}"></h1>
+            <p th:text="|${@formato.fecha(pedido.fecha)} · ${@formato.nombre(pedido.canal)}|"></p>
+        </div>
+        <div><span class="estado fs-6" th:classappend="${pedido.estado}" th:text="${@formato.nombre(pedido.estado)}"></span>
+            <span class="estado encargo fs-6" th:if="${pedido.tipo == 'ENCARGO'}">Por encargo</span></div>
+    </div>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+
+    <div class="columnas">
+        <div>
+            <section class="bloque">
+                <h2>Prendas</h2>
+                <ul class="lista">
+                    <li class="fila" th:each="d : ${pedido.detalles}">
+                        <span class="cuerpo"><strong th:text="|${d.cantidad} x ${d.productoNombre}|"></strong>
+                            <span th:text="|${d.color}, talla ${d.talla}|"></span>
+                            <small th:if="${d.descripcion}" th:text="${d.descripcion}"></small>
+                            <small th:if="${d.personalizacion}" th:text="|Bordado: ${d.personalizacion}|"></small>
+                            <span th:if="${d.porEncargo}"><span class="estado encargo">Mandar a hacer</span></span></span>
+                        <span class="derecha" th:text="${@formato.pesos(d.precioUnitario.multiply(d.cantidad))}"></span>
+                    </li>
+                </ul>
+                <dl class="cuentas mt-3 mb-0">
+                    <div><dt>Subtotal</dt><dd th:text="${@formato.pesos(pedido.subtotal)}"></dd></div>
+                    <div th:if="${pedido.descuento.signum() > 0}"><dt>Descuento</dt><dd th:text="|-${@formato.pesos(pedido.descuento)}|"></dd></div>
+                    <div th:if="${pedido.valorBordado.signum() > 0}"><dt>Bordado</dt><dd th:text="${@formato.pesos(pedido.valorBordado)}"></dd></div>
+                    <div class="total"><dt>Total</dt><dd th:text="${@formato.pesos(pedido.total)}"></dd></div>
+                    <div><dt>Abonado</dt><dd th:text="${@formato.pesos(pedido.abonado)}"></dd></div>
+                    <div th:if="${recibePagos}"><dt>Falta por pagar</dt><dd th:text="${@formato.pesos(pedido.saldo)}"></dd></div>
+                </dl>
+            </section>
+
+            <section class="bloque">
+                <h2>Pagos</h2>
+                <p th:if="${pedido.pagos.isEmpty()}">Todavía no hay pagos. <span th:text="|La clienta dijo: ${#strings.toLowerCase(@formato.nombre(pedido.modalidad))}.|"></span></p>
+                <ul class="lista">
+                    <li class="fila" th:each="g : ${pedido.pagos}">
+                        <span class="cuerpo"><span th:text="${@formato.nombre(g.medio)}"></span><small th:text="${@formato.fecha(g.fecha)}"></small></span>
+                        <strong th:text="${@formato.pesos(g.valor)}"></strong>
+                    </li>
+                </ul>
+                <form class="formulario dos mt-2" method="post" th:if="${recibePagos and pedido.saldo.signum() > 0}" th:action="@{/admin/pedidos/{id}/pagos(id=${pedido.id})}">
+                    <label>Valor
+                        <input class="form-control" id="valor-pago" name="valor" type="number" min="1" step="any" inputmode="numeric" required
+                               th:max="${@formato.numero(pedido.saldo)}">
+                    </label>
+                    <label>Medio de pago
+                        <select class="form-select" name="medio">
+                            <option value="BANCOLOMBIA">Bancolombia</option>
+                            <option value="EFECTIVO">Efectivo</option>
+                            <option value="SALDO_FAVOR" th:if="${pedido.cliente.saldoFavor.signum() > 0}"
+                                    th:text="|Saldo a favor (${@formato.pesos(pedido.cliente.saldoFavor)})|"></option>
+                        </select>
+                    </label>
+                    <div class="botones ancho">
+                        <button type="button" class="btn btn-sm btn-outline-primary" th:if="${pedido.estado == 'PENDIENTE'}"
+                                th:attr="data-valor=${@formato.numero(pedido.abonoMinimo)}" th:text="|La mitad: ${@formato.pesos(pedido.abonoMinimo)}|"></button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" th:attr="data-valor=${@formato.numero(pedido.saldo)}"
+                                th:text="|Todo: ${@formato.pesos(pedido.saldo)}|"></button>
+                    </div>
+                    <div class="botones ancho"><button class="btn btn-primary">Registrar pago</button></div>
+                    <small class="ancho" th:if="${pedido.estado == 'PENDIENTE'}">Al registrar el primer pago, las prendas se descuentan del inventario.</small>
+                </form>
+            </section>
+        </div>
+
+        <div>
+            <section class="bloque" th:if="${!pedido.estadosSiguientes.isEmpty()}">
+                <h2>Siguiente paso</h2>
+                <p th:if="${pedido.estado == 'PENDIENTE'}">Registra un abono de al menos la mitad para separarlo.</p>
+                <p th:if="${pedido.estado == 'SEPARADO'}" th:text="|Separado hasta el ${@formato.dia(pedido.fechaLimiteSeparado)}. Cuando complete el pago queda listo para entregar.|"></p>
+                <form class="formulario" method="post" th:if="${pedido.estado == 'PAGADO'}" th:action="@{/admin/pedidos/{id}/estado(id=${pedido.id})}">
+                    <input type="hidden" name="estado" value="ENVIADO">
+                    <label>Número de guía de Interrapidísimo
+                        <input class="form-control" name="guiaEnvio" maxlength="60" inputmode="numeric" required th:value="${pedido.guiaEnvio}">
+                    </label>
+                    <div class="botones"><button class="btn btn-primary">Marcar como enviado</button></div>
+                </form>
+                <p th:if="${pedido.estado == 'ENVIADO'}" th:text="${pedido.guiaEnvio != null} ? |Va en camino con la guía ${pedido.guiaEnvio}.| : 'Va en camino.'"></p>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                    <form method="post" th:if="${pedido.estadosSiguientes.contains('ENTREGADO')}" th:action="@{/admin/pedidos/{id}/estado(id=${pedido.id})}">
+                        <input type="hidden" name="estado" value="ENTREGADO">
+                        <button class="btn" th:classappend="${pedido.estado == 'ENVIADO'} ? 'btn-primary' : 'btn-outline-primary'"
+                                th:text="${pedido.estado == 'PAGADO'} ? 'Lo recogió la clienta' : 'Marcar como entregado'"></button>
+                    </form>
+                    <form method="post" th:if="${pedido.estadosSiguientes.contains('CANCELADO')}" th:action="@{/admin/pedidos/{id}/estado(id=${pedido.id})}"
+                          th:attr="data-confirmar=${pedido.abonado.signum() > 0} ? |¿Cancelar el pedido? Las prendas vuelven al inventario y quedan ${@formato.pesos(pedido.abonado)} a favor de la clienta.| : '¿Cancelar el pedido?'">
+                        <input type="hidden" name="estado" value="CANCELADO">
+                        <button class="btn btn-outline-danger">Cancelar pedido</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="bloque">
+                <h2>Clienta</h2>
+                <p class="mb-1"><a th:href="@{/admin/clientes/{id}(id=${pedido.cliente.id})}" th:text="${pedido.cliente.nombre}"></a>
+                    <span th:if="${pedido.cliente.empresa}" th:text="|(${pedido.cliente.empresa})|"></span></p>
+                <p class="mb-2" th:text="|${pedido.cliente.telefono}${pedido.ciudadEnvio != null ? ' · ' + pedido.ciudadEnvio : ''}${pedido.direccionEnvio != null ? ' · ' + pedido.direccionEnvio : ''}|"></p>
+                <a class="btn btn-whatsapp" target="_blank" rel="noopener" th:href="${@formato.whatsapp(pedido.cliente.telefono)}"><i class="bi bi-whatsapp" aria-hidden="true"></i> Escribirle</a>
+            </section>
+
+            <details class="bloque" th:if="${abierto}">
+                <summary>Corregir datos del pedido</summary>
+                <form class="formulario mt-3" method="post" th:action="@{/admin/pedidos/{id}(id=${pedido.id})}">
+                    <label>Descuento total
+                        <input class="form-control" name="descuento" type="number" min="0" step="any" inputmode="numeric" required th:readonly="${!recibePagos}" th:value="${@formato.numero(pedido.descuento)}">
+                    </label>
+                    <label>Valor del bordado
+                        <input class="form-control" name="valorBordado" type="number" min="0" step="any" inputmode="numeric" required th:readonly="${!recibePagos}" th:value="${@formato.numero(pedido.valorBordado)}">
+                    </label>
+                    <label>Fecha de entrega estimada
+                        <input class="form-control" name="fechaEntregaEstimada" type="date" th:value="${pedido.fechaEntregaEstimada}">
+                    </label>
+                    <label>Guía de envío <input class="form-control" name="guiaEnvio" maxlength="60" th:value="${pedido.guiaEnvio}"></label>
+                    <label>Ciudad <input class="form-control" name="ciudadEnvio" maxlength="80" th:value="${pedido.ciudadEnvio}"></label>
+                    <label>Dirección <input class="form-control" name="direccionEnvio" maxlength="200" th:value="${pedido.direccionEnvio}"></label>
+                    <label class="casilla" th:if="${pedido.estado == 'PENDIENTE' and pedido.tipo == 'STOCK'}">
+                        <input class="form-check-input m-0" type="checkbox" name="tipo" value="ENCARGO"> Se agotó: pasarlo a encargo
+                    </label>
+                    <div class="botones"><button class="btn btn-primary">Guardar cambios</button></div>
+                </form>
+            </details>
+
+            <form method="post" sec:authorize="hasRole('ADMIN')" data-confirmar="¿Eliminar este pedido? No se puede deshacer."
+                  th:if="${pedido.pagos.isEmpty() and (pedido.estado == 'PENDIENTE' or pedido.estado == 'CANCELADO')}"
+                  th:action="@{/admin/pedidos/{id}/eliminar(id=${pedido.id})}">
+                <button class="btn btn-link text-danger px-0">Eliminar pedido</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

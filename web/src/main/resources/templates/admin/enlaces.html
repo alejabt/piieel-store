@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:replace="~{fragmentos/panel :: pagina('Enlaces de redes', ~{::main})}">
+<body>
+<main id="contenido">
+    <div class="encabezado"><div><h1>Enlaces de redes</h1><p>Pégalos en tus publicaciones para saber cuánta gente llega por cada una.</p></div></div>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+    <div class="columnas">
+        <section class="bloque">
+            <p class="m-0" th:if="${enlaces.isEmpty()}">Crea tu primer enlace para TikTok o Instagram.</p>
+            <ul class="lista">
+                <li th:each="e : ${enlaces}">
+                    <div class="fila pb-1">
+                        <span class="cuerpo"><strong th:text="${e.productoNombre}"></strong>
+                            <small th:text="|${@formato.nombre(e.plataforma)} · lleva a ${e.destino == 'FICHA' ? 'la página del producto' : 'WhatsApp'}|"></small>
+                            <span class="codigo-enlace" th:text="${e.url}"></span></span>
+                        <span class="derecha"><strong class="fs-4" th:text="${e.clics}"></strong><small th:text="${e.clics == 1} ? 'clic' : 'clics'"></small>
+                            <span class="estado" th:unless="${e.activo}">Pausado</span></span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 pb-3">
+                        <button type="button" class="btn btn-sm btn-outline-primary" th:attr="data-copiar=${e.url}">Copiar enlace</button>
+                        <form method="post" th:action="@{/admin/enlaces/{id}/activar(id=${e.id})}"><button class="btn btn-sm btn-link" th:text="${e.activo} ? 'Pausar' : 'Activar'"></button></form>
+                        <form method="post" th:action="@{/admin/enlaces/{id}/eliminar(id=${e.id})}" data-confirmar="¿Eliminar el enlace? Las publicaciones que lo usan dejarán de funcionar."><button class="btn btn-sm btn-link text-danger">Eliminar</button></form>
+                    </div>
+                </li>
+            </ul>
+        </section>
+        <section class="bloque">
+            <h2>Crear enlace</h2>
+            <form class="formulario" method="post" th:action="@{/admin/enlaces}">
+                <label>Producto
+                    <select class="form-select" name="productoId" required>
+                        <option th:each="p : ${productos}" th:value="${p.id}" th:text="|${p.nombre} · ${p.linea.nombre}|" th:selected="${p.id == form.productoId}"></option>
+                    </select>
+                </label>
+                <label>Red
+                    <select class="form-select" name="plataforma">
+                        <option value="TIKTOK">TikTok</option>
+                        <option value="INSTAGRAM" th:selected="${form.plataforma == 'INSTAGRAM'}">Instagram</option>
+                    </select>
+                </label>
+                <label>Lleva a
+                    <select class="form-select" name="destino">
+                        <option value="FICHA">La página del producto</option>
+                        <option value="WHATSAPP" th:selected="${form.destino == 'WHATSAPP'}">Un chat de WhatsApp</option>
+                    </select>
+                </label>
+                <label>Código (opcional)
+                    <input class="form-control" name="codigo" pattern="[A-Za-z0-9\-]{3,40}" title="Entre 3 y 40 letras, números o guiones" placeholder="renova-fucsia" th:value="${form.codigo}">
+                    <small>Es el final del enlace. Si lo dejas vacío, se crea uno.</small>
+                </label>
+                <div class="botones"><button class="btn btn-primary">Crear enlace</button></div>
+            </form>
+        </section>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:replace="~{fragmentos/panel :: pagina('Registrar venta', ~{::main})}">
+<body>
+<main id="contenido">
+    <p class="mb-1"><a th:href="@{/admin/pedidos}">Pedidos</a></p>
+    <div class="encabezado"><h1>Registrar venta</h1></div>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+    <form method="post" th:action="@{/admin/pedidos}">
+        <section class="bloque">
+            <h2>Prendas</h2>
+            <div id="prendas-venta">
+                <div class="renglon-venta">
+                    <label>Prenda
+                        <select class="form-select" name="varianteId" required>
+                            <option value="">Elige</option>
+                            <option th:each="v : ${variantes}" th:value="${v.id}"
+                                    th:text="|${v.productoNombre} · ${v.color} · ${v.talla}${v.tela == 'PREMIUM' ? ' · premium' : ''}${v.pieza != 'CONJUNTO' ? ' · ' + @formato.nombre(v.pieza) : ''} · ${@formato.pesos(v.precioFinal)} (${v.stock == 0 ? 'agotada' : v.stock})|"></option>
+                        </select>
+                    </label>
+                    <label>Cantidad <input class="form-control" name="cantidad" type="number" min="1" max="50" value="1" inputmode="numeric" required></label>
+                    <label>Otra talla <input class="form-control" name="talla" maxlength="21" placeholder="M o S-M" pattern="[A-Za-z0-9]+(-[A-Za-z0-9]+)?" title="Solo si se manda a hacer en otra talla"></label>
+                    <label>Bordado <input class="form-control" name="personalizacion" maxlength="200"></label>
+                    <button type="button" class="btn btn-link text-danger" data-quitar>Quitar</button>
+                </div>
+            </div>
+            <button type="button" class="btn btn-outline-primary mt-2" id="agregar-prenda">Agregar otra prenda</button>
+            <p class="mt-2 mb-0"><small>"Otra talla" es para mandarla a hacer: usa la prenda elegida como referencia de modelo y color.</small></p>
+        </section>
+
+        <section class="bloque">
+            <h2>Clienta</h2>
+            <div class="formulario dos">
+                <label>Celular
+                    <input class="form-control" name="telefono" id="telefono" type="tel" required list="clientes" maxlength="20" autocomplete="off" th:value="${form.telefono}">
+                    <datalist id="clientes">
+                        <option th:each="c : ${clientes}" th:value="${c.telefono}" th:text="${c.nombre}"
+                                th:attr="data-nombre=${c.nombre},data-empresa=${c.empresa},data-ciudad=${c.ciudad},data-direccion=${c.direccion},data-tipo=${c.tipo}"></option>
+                    </datalist>
+                </label>
+                <label>Nombre <input class="form-control" name="nombre" required maxlength="120" autocomplete="off" th:value="${form.nombre}"></label>
+                <label>Tipo
+                    <select class="form-select" name="tipo">
+                        <option value="PERSONA">Persona</option>
+                        <option value="EMPRESA" th:selected="${form.tipo == 'EMPRESA'}">Empresa</option>
+                    </select>
+                </label>
+                <label>Empresa <input class="form-control" name="empresa" maxlength="120" th:value="${form.empresa}"></label>
+                <label>Ciudad <input class="form-control" name="ciudad" maxlength="80" th:value="${form.ciudad}"></label>
+                <label>Dirección <input class="form-control" name="direccion" maxlength="200" th:value="${form.direccion}"></label>
+            </div>
+        </section>
+
+        <section class="bloque">
+            <h2>Venta</h2>
+            <div class="formulario dos">
+                <label>Canal
+                    <select class="form-select" name="canal">
+                        <option th:each="c : ${ {'PRESENCIAL','WHATSAPP','INSTAGRAM','TIKTOK','WEB'} }" th:value="${c}" th:text="${@formato.nombre(c)}" th:selected="${c == form.canal}"></option>
+                    </select>
+                </label>
+                <label>Entrega estimada <input class="form-control" name="fechaEntregaEstimada" type="date" th:value="${form.fechaEntregaEstimada}"></label>
+                <label>Descuento adicional <input class="form-control" name="descuento" type="number" min="0" step="any" inputmode="numeric" th:value="${@formato.numero(form.descuento)}"></label>
+                <label>Valor del bordado <input class="form-control" name="valorBordado" type="number" min="0" step="any" inputmode="numeric" th:value="${@formato.numero(form.valorBordado)}"></label>
+            </div>
+        </section>
+        <button class="btn btn-primary btn-lg">Crear venta</button>
+    </form>
+</main>
+</body>
+</html>

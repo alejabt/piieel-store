@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <th:block th:replace="~{fragmentos/comunes :: estilos}"></th:block>
+    <title>Entrar · Panel PiiEEL</title>
+    <meta name="robots" content="noindex">
+</head>
+<body class="entrada">
+<form th:action="@{/admin/login}" method="post" class="formulario">
+    <a class="marca" th:href="@{/}">PiiEEL</a>
+    <h1 class="h3 m-0">Entrar al panel</h1>
+    <div class="alert alert-danger m-0" role="alert" th:if="${error}" th:text="${error}"></div>
+    <div class="alert alert-warning m-0" role="status" th:if="${param.expirada}">Tu sesión venció. Entra de nuevo.</div>
+    <div class="alert alert-success m-0" role="status" th:if="${param.salida}">Cerraste la sesión.</div>
+    <label>Correo
+        <input class="form-control" type="email" name="email" required autofocus autocomplete="username">
+    </label>
+    <label>Contraseña
+        <input class="form-control" type="password" name="password" required autocomplete="current-password">
+    </label>
+    <button class="btn btn-primary btn-lg">Entrar</button>
+</form>
+</body>
+</html>

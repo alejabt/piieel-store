@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es"
+      th:replace="~{fragmentos/panel :: pagina(${producto != null ? producto.nombre : 'Nuevo producto'}, ~{::main})}">
+<body>
+<main id="contenido">
+    <p class="mb-1"><a th:href="@{/admin/productos}">Productos</a></p>
+    <div class="encabezado">
+        <h1 th:text="${producto != null ? producto.nombre : 'Nuevo producto'}"></h1>
+        <a th:if="${producto != null and producto.activo}" th:href="@{/producto/{id}(id=${producto.id})}">Ver en la tienda</a>
+    </div>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+
+    <form class="bloque formulario dos" method="post"
+          th:action="${producto != null} ? @{/admin/productos/{id}(id=${producto.id})} : @{/admin/productos}">
+        <label>Nombre
+            <input class="form-control" name="nombre" required maxlength="100" th:value="${form.nombre}">
+        </label>
+        <label>Línea
+            <select class="form-select" name="lineaId" required>
+                <option th:each="l : ${lineas}" th:value="${l.id}" th:text="${l.nombre}" th:selected="${l.id == form.lineaId}"></option>
+            </select>
+        </label>
+        <label class="ancho">Descripción
+            <textarea class="form-control" name="descripcion" rows="3" maxlength="1000" th:text="${form.descripcion}"></textarea>
+        </label>
+        <label>Descuento (%)
+            <input class="form-control" name="descuentoPct" type="number" min="0" max="100" required th:value="${form.descuentoPct}">
+        </label>
+        <label th:if="${producto == null}">Precio desde
+            <input class="form-control" name="precioDesde" type="number" min="0" step="any" inputmode="numeric" th:value="${@formato.numero(form.precioDesde)}">
+            <small>Cuando agregues prendas se calcula solo.</small>
+        </label>
+        <label class="casilla">
+            <input class="form-check-input m-0" type="checkbox" name="activo" value="true" th:checked="${form.activo}"> Mostrar en la tienda
+        </label>
+        <div class="botones ancho"><button class="btn btn-primary">Guardar</button></div>
+    </form>
+
+    <th:block th:if="${producto != null}">
+        <section class="bloque" id="fotos">
+            <h2>Fotos</h2>
+            <p th:if="${fotos.isEmpty()}">Mientras no haya fotos, la tienda muestra un dibujo del uniforme en su color.</p>
+            <div class="fotos">
+                <figure th:each="f : ${fotos}">
+                    <span class="retrato"><img th:src="@{/imagenes/{a}(a=${f.archivo})}" th:alt="${f.color ?: 'Foto general'}" loading="lazy"></span>
+                    <figcaption>
+                        <span th:text="${f.color ?: 'General'}"></span>
+                        <form method="post" th:action="@{/admin/productos/{id}/fotos/{f}/eliminar(id=${producto.id}, f=${f.id})}" data-confirmar="¿Eliminar esta foto?">
+                            <button class="btn btn-sm btn-link text-danger" aria-label="Eliminar foto"><i class="bi bi-trash" aria-hidden="true"></i></button>
+                        </form>
+                    </figcaption>
+                </figure>
+            </div>
+            <form class="formulario dos" method="post" enctype="multipart/form-data" th:action="@{/admin/productos/{id}/fotos(id=${producto.id})}">
+                <label>Color de la foto
+                    <select class="form-select" name="color">
+                        <option value="">General (todos los colores)</option>
+                        <option th:each="c : ${producto.colores}" th:value="${c.color}" th:text="${c.color}"></option>
+                    </select>
+                </label>
+                <label>Fotos (JPG, PNG o WebP, máximo 10 MB cada una)
+                    <input class="form-control" type="file" name="archivos" accept="image/jpeg,image/png,image/webp" multiple required>
+                </label>
+                <div class="botones ancho"><button class="btn btn-primary">Subir fotos</button></div>
+            </form>
+        </section>
+
+        <section class="bloque" id="prendas">
+            <div class="encabezado">
+                <h2 class="m-0">Prendas</h2>
+                <a class="btn btn-outline-primary" th:href="@{/admin/productos/{id}/prendas/nueva(id=${producto.id})}">Agregar prenda</a>
+            </div>
+            <p th:if="${prendas.isEmpty()}">Agrega cada color y talla que vendes, con su precio y sus unidades.</p>
+            <ul class="lista">
+                <li th:each="v : ${prendas}">
+                    <a class="fila" th:href="@{/admin/productos/{id}/prendas/{v}(id=${producto.id}, v=${v.id})}">
+                        <span class="muestra" th:style="${@colores.estilo(v.color)}"></span>
+                        <span class="cuerpo"><strong th:text="|${v.color}, talla ${v.talla}|"></strong>
+                            <small th:text="|${v.descripcion ?: ''} · ${@formato.nombre(v.pieza)} · tela ${#strings.toLowerCase(@formato.nombre(v.tela))}|"></small></span>
+                        <span class="derecha"><span th:text="${@formato.pesos(v.precio)}"></span>
+                            <small th:text="${v.stock == 1} ? '1 unidad' : |${v.stock} unidades|"></small></span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <form method="post" th:if="${producto.activo}" th:action="@{/admin/productos/{id}/eliminar(id=${producto.id})}"
+              data-confirmar="¿Retirar este producto de la tienda?">
+            <button class="btn btn-outline-danger">Retirar de la tienda</button>
+        </form>
+    </th:block>
+</main>
+</body>
+</html>

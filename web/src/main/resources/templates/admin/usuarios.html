@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:replace="~{fragmentos/panel :: pagina('Usuarios', ~{::main})}">
+<body>
+<main id="contenido">
+    <div class="encabezado">
+        <h1>Usuarios</h1>
+        <a class="btn btn-primary" th:href="@{/admin/usuarios/nuevo}">Nuevo usuario</a>
+    </div>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+    <div class="bloque">
+        <ul class="lista">
+            <li th:each="u : ${usuarios}">
+                <a class="fila" th:href="@{/admin/usuarios/{id}(id=${u.id})}">
+                    <span class="cuerpo"><strong th:text="${u.nombre}"></strong><small th:text="${u.email}"></small></span>
+                    <span class="derecha"><span th:text="${@formato.nombre(u.rol)}"></span>
+                        <span class="estado" th:unless="${u.activo}">Inactivo</span>
+                        <span class="estado alerta" th:if="${u.bloqueado}">Bloqueado</span></span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</main>
+</body>
+</html>

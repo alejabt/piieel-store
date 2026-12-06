@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<body>
+
+<!-- Estilos que comparten la tienda y el panel -->
+<th:block th:fragment="estilos">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#12494F">
+    <link rel="icon" type="image/svg+xml" th:href="@{/img/icono.svg}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{/css/piieel.css}">
+</th:block>
+
+<th:block th:fragment="bootstrap">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</th:block>
+
+<!-- Resultado de la última acción -->
+<th:block th:fragment="avisos">
+    <div class="alert alert-success" role="status" th:if="${exito}" th:text="${exito}"></div>
+    <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></div>
+</th:block>
+
+<!-- Dibujo del uniforme en su color, para los productos que todavía no tienen foto -->
+<svg th:fragment="uniforme(color)" class="uniforme" th:style="${@colores.estilo(color)}" viewBox="0 0 300 400"
+     aria-hidden="true">
+    <path class="tela" d="M108 222 H192 L205 372 Q186 377 167 372 L150 272 L133 372 Q114 377 95 372 Z"/>
+    <path class="costura" d="M150 228 V272 M112 238 H188"/>
+    <path class="tela" d="M106 62 L131 51 L150 96 L169 51 L194 62 Q214 70 240 106 L211 137 L197 122 L200 214 Q150 222 100 214 L103 122 L89 137 L60 106 Q86 70 106 62 Z"/>
+    <path class="borde" d="M131 51 L150 96 L169 51"/>
+    <path class="borde" d="M62 109 L88 135 M238 109 L212 135"/>
+    <path class="costura" d="M162 130 H187 V153 Q174 160 162 153 Z M103 122 L107 92 M197 122 L193 92 M112 180 H136 V206 M164 206 V180 H188"/>
+    <path class="cordon" d="M144 230 Q140 248 143 256 M156 230 Q161 246 157 254"/>
+</svg>
+
+<!-- Foto del producto o, si no tiene, su dibujo -->
+<th:block th:fragment="foto(archivo, color, texto)">
+    <img th:if="${archivo}" th:src="@{/imagenes/{a}(a=${archivo})}" th:alt="${texto}" loading="lazy">
+    <th:block th:unless="${archivo}">
+        <svg th:replace="~{fragmentos/comunes :: uniforme(${color})}"></svg>
+    </th:block>
+</th:block>
+
+</body>
+</html>

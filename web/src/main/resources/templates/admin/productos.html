@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:replace="~{fragmentos/panel :: pagina('Productos', ~{::main})}">
+<body>
+<main id="contenido">
+    <div class="encabezado">
+        <h1>Productos</h1>
+        <a class="btn btn-primary" th:href="@{/admin/productos/nuevo}">Nuevo producto</a>
+    </div>
+    <th:block th:replace="~{fragmentos/comunes :: avisos}"></th:block>
+    <div class="bloque">
+        <ul class="lista">
+            <li th:each="p : ${productos}">
+                <a class="fila" th:href="@{/admin/productos/{id}(id=${p.id})}">
+                    <span class="retrato"><th:block th:replace="~{fragmentos/comunes :: foto(${p.imagen}, ${p.colores.isEmpty() ? null : p.colores[0]}, '')}"></th:block></span>
+                    <span class="cuerpo"><strong th:text="${p.nombre}"></strong>
+                        <small th:text="${p.linea.nombre}"></small>
+                        <span class="tonos"><span class="muestra" th:each="c : ${p.colores}" th:style="${@colores.estilo(c)}" th:title="${c}"></span></span></span>
+                    <span class="derecha">
+                        <span th:text="${@formato.pesos(p.precioDesde)}"></span>
+                        <small th:text="${p.stockTotal == 1} ? '1 unidad' : |${p.stockTotal} unidades|"></small>
+                        <span class="estado" th:unless="${p.activo}">Inactivo</span>
+                        <span class="estado encargo" th:if="${p.descuentoPct > 0}" th:text="|${p.descuentoPct} % dto|"></span>
+                    </span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</main>
+</body>
+</html>
