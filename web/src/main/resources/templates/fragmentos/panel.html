@@ -10,7 +10,7 @@
 </head>
 <body class="panel">
 <nav class="lateral" aria-label="Panel">
-    <a class="marca" th:href="@{/}">PiiEEL</a>
+    <a th:replace="~{fragmentos/comunes :: marca(true)}"></a>
     <th:block th:replace="~{fragmentos/panel :: principales}"></th:block>
     <th:block th:replace="~{fragmentos/panel :: secundarios}"></th:block>
     <div class="salida">

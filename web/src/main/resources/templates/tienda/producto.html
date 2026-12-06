@@ -7,9 +7,9 @@
         <div class="retrato principal" id="foto-principal">
             <img id="foto" alt="" hidden>
             <svg th:replace="~{fragmentos/comunes :: uniforme(${primero?.color})}"></svg>
-            <span class="etiqueta" th:if="${producto.descuentoPct > 0}" th:text="|${producto.descuentoPct} % dto|"></span>
+            <span class="etiqueta" id="etiqueta-dto" th:if="${producto.descuentoPct > 0}" th:text="|${producto.descuentoPct} % dto|"></span>
         </div>
-        <p class="nota-dibujo" id="nota-dibujo">Dibujo de referencia. Pídenos la foto por WhatsApp.</p>
+        <p class="nota-dibujo" id="nota-dibujo">Este color todavía no tiene foto. Pídenosla por WhatsApp.</p>
         <div class="miniaturas" id="miniaturas"></div>
     </div>
 
@@ -68,7 +68,7 @@
 
         <aside class="aviso-separar">
             <strong>¿Lo quieres separar?</strong>
-            Abonas la mitad y tienes un mes para recogerlo.
+            Abonas la mitad y tienes un mes para recogerlo. Los envíos nacionales son gratis.
         </aside>
     </div>
 </main>

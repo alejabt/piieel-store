@@ -127,6 +127,7 @@
             const varia = !actual && precios.some(v => v.precioFinal !== mostrado.precioFinal);
             $('precio').textContent = (varia ? 'Desde ' : '') + pesos(mostrado.precioFinal);
             $('precio-antes').hidden = mostrado.precio === mostrado.precioFinal;
+            $('etiqueta-dto')?.toggleAttribute('hidden', mostrado.precio === mostrado.precioFinal);
             $('precio-antes').textContent = pesos(mostrado.precio);
 
             boton.disabled = !actual;

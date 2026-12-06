@@ -7,13 +7,13 @@
         <div class="container">
             <div class="texto">
                 <h1>Elegancia en cada hilo</h1>
-                <p>Uniformes para quienes cuidan a otros. Llévate el que ya está listo o pídelo por encargo en tu talla.</p>
+                <p>Uniformes médicos y profesionales de diseño sofisticado y ajuste perfecto al cuerpo. Llévate el que ya está listo o pídelo por encargo en tu talla.</p>
                 <a class="btn btn-primary btn-lg" th:href="@{/catalogo}">Ver uniformes</a>
             </div>
             <div class="percha" aria-hidden="true">
-                <svg th:replace="~{fragmentos/comunes :: uniforme('Palo de rosa')}"></svg>
-                <svg th:replace="~{fragmentos/comunes :: uniforme('Verde petróleo')}"></svg>
-                <svg th:replace="~{fragmentos/comunes :: uniforme('Fucsia con negro')}"></svg>
+                <img th:src="@{/img/portada-1.webp}" alt="" width="245" height="900">
+                <img th:src="@{/img/portada-2.webp}" alt="" width="273" height="900">
+                <img th:src="@{/img/portada-3.webp}" alt="" width="253" height="900">
             </div>
         </div>
     </section>
@@ -35,10 +35,21 @@
         </div>
     </section>
 
+    <section class="unicos">
+        <div class="container">
+            <h2>Lo que hace únicos nuestros uniformes</h2>
+            <dl>
+                <div><dt>Ajuste anatómico</dt><dd>Se acoplan al cuerpo y resaltan la figura sin sacrificar comodidad.</dd></div>
+                <div><dt>Telas premium</dt><dd>Frescas, resistentes y de fácil cuidado.</dd></div>
+                <div><dt>Durabilidad y protección</dt><dd>Prendas pensadas para acompañarte en tus largas jornadas.</dd></div>
+            </dl>
+        </div>
+    </section>
+
     <section class="container separar">
         <h2>Sepáralo con la mitad</h2>
-        <p>Abonas el 50 % y tienes un mes para completar el pago y recogerlo. Recibimos efectivo y Bancolombia,
-            y enviamos por Interrapidísimo.</p>
+        <p>Abonas el 50 % y tienes un mes para completar el pago y recogerlo. Recibimos efectivo y Bancolombia.
+            Los envíos a todo el país son gratis, por Interrapidísimo.</p>
         <a class="btn btn-outline-primary" th:href="@{/tallas}">Encuentra tu talla</a>
     </section>
 </main>

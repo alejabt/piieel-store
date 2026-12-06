@@ -9,7 +9,7 @@
 <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
     <nav class="container" aria-label="Principal">
-        <a class="marca" th:href="@{/}">PiiEEL</a>
+        <a th:replace="~{fragmentos/comunes :: marca(false)}"></a>
         <a class="enlace" th:href="@{/catalogo}" th:classappend="${ruta == '/catalogo'} ? 'activo'">Uniformes</a>
         <a class="enlace" th:href="@{/tallas}" th:classappend="${ruta == '/tallas'} ? 'activo'">Tallas</a>
         <a class="bolsa" th:href="@{/carrito}"
@@ -25,8 +25,11 @@
 <footer class="pie">
     <div class="container">
         <p class="lema">Elegancia en cada hilo</p>
+        <p>Envíos nacionales gratis</p>
         <p>
-            <a th:href="|https://wa.me/${whatsapp}|"><i class="bi bi-whatsapp" aria-hidden="true"></i> Escríbenos por WhatsApp</a>
+            <a th:href="|https://wa.me/${tienda.whatsapp}|"><i class="bi bi-whatsapp" aria-hidden="true"></i> <span th:text="${@formato.celular(tienda.whatsapp)}"></span></a>
+            <a th:href="|https://wa.me/${tienda.whatsapp2}|"><i class="bi bi-whatsapp" aria-hidden="true"></i> <span th:text="${@formato.celular(tienda.whatsapp2)}"></span></a>
+            <a th:href="|https://www.instagram.com/${tienda.instagram}|"><i class="bi bi-instagram" aria-hidden="true"></i> <span th:text="|@${tienda.instagram}|"></span></a>
         </p>
         <p>
             <a th:href="@{/catalogo}">Uniformes</a>

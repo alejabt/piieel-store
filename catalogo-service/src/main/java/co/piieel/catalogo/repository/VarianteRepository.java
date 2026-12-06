@@ -11,6 +11,7 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 public interface VarianteRepository extends JpaRepository<Variante, Long> {
 
@@ -35,11 +36,8 @@ public interface VarianteRepository extends JpaRepository<Variante, Long> {
     BigDecimal precioMinimo(Long productoId, Pieza pieza);
 
     /** Precio de referencia para mandar a hacer la misma prenda en otra talla. */
-    @Query("""
-            select max(v.precio) from Variante v
-            where v.producto.id = :productoId and v.color = :color and v.tela = :tela
-              and v.pieza = :pieza and v.genero = :genero""")
-    BigDecimal precioMaximo(Long productoId, String color, Tela tela, Pieza pieza, Genero genero);
+    Optional<Variante> findFirstByProductoIdAndColorAndTelaAndPiezaAndGeneroOrderByPrecioDesc(
+            Long productoId, String color, Tela tela, Pieza pieza, Genero genero);
 
     /**
      * Suma o resta unidades en una sola sentencia: si dos personas compran la última prenda

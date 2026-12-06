@@ -71,7 +71,7 @@ services:
     build:
       context: ./catalogo-service
       additional_contexts:
-        datos: ./db   # de aquí sale el CSV del inventario inicial
+        datos: ./db   # de aquí salen el inventario y las fotos iniciales
     container_name: piieel-catalogo
     environment:
       TZ: America/Bogota

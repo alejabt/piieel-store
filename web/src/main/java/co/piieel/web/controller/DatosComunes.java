@@ -37,8 +37,9 @@ public class DatosComunes {
         return carrito.getUnidades();
     }
 
-    @ModelAttribute("whatsapp")
-    public String whatsapp() {
-        return propiedades.whatsapp();
+    /** Configuración de la tienda: celulares e Instagram del pie de página. */
+    @ModelAttribute("tienda")
+    public PropiedadesTienda tienda() {
+        return propiedades;
     }
 }

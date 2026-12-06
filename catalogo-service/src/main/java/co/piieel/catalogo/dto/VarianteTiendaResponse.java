@@ -4,7 +4,6 @@ import co.piieel.catalogo.entity.Genero;
 import co.piieel.catalogo.entity.Pieza;
 import co.piieel.catalogo.entity.Tela;
 import co.piieel.catalogo.entity.Variante;
-import co.piieel.catalogo.service.Precios;
 
 import java.math.BigDecimal;
 
@@ -23,7 +22,7 @@ public record VarianteTiendaResponse(
 
     public static VarianteTiendaResponse de(Variante v) {
         return new VarianteTiendaResponse(v.getId(), v.tallaTexto(), v.getColor(), v.getDescripcion(),
-                v.getPieza(), v.getTela(), v.getGenero(), v.getPrecio(),
-                Precios.conDescuento(v.getPrecio(), v.getProducto().getDescuentoPct()), v.getStock());
+                v.getPieza(), v.getTela(), v.getGenero(), v.getPrecio(), v.precioFinal(),
+                v.getStock());
     }
 }

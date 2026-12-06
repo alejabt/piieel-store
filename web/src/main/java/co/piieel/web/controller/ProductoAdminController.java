@@ -108,7 +108,7 @@ public class ProductoAdminController {
     public String nuevaPrenda(@PathVariable Long id, Model modelo) {
         if (!modelo.containsAttribute("form")) {
             modelo.addAttribute("form", new Formularios.Variante(id, null, null, null, null, "CONJUNTO", "ESTANDAR",
-                    "MUJER", null, null, "PROPIO", 1, 1));
+                    "MUJER", null, true, null, "PROPIO", 1, 1));
         }
         return formularioPrenda(id, modelo);
     }
@@ -121,8 +121,8 @@ public class ProductoAdminController {
             modelo.addAttribute("form", new Formularios.Variante(id,
                     v.tallaBlusa() == null ? null : v.tallaBlusa().id(),
                     v.tallaPantalon() == null ? null : v.tallaPantalon().id(),
-                    v.color(), v.descripcion(), v.pieza(), v.tela(), v.genero(), v.precio(), v.costo(), v.origen(),
-                    v.stock(), v.stockMinimo()));
+                    v.color(), v.descripcion(), v.pieza(), v.tela(), v.genero(), v.precio(),
+                    v.aplicaDescuento(), v.costo(), v.origen(), v.stock(), v.stockMinimo()));
         }
         return formularioPrenda(id, modelo);
     }
@@ -135,7 +135,7 @@ public class ProductoAdminController {
 
     @PostMapping("/{productoId}/prendas")
     public String crearPrenda(@PathVariable Long productoId, Formularios.Variante form, RedirectAttributes avisos) {
-        if (!Acciones.ejecutar(avisos, "Prenda agregada", () -> api.crearVariante(form))) {
+        if (!Acciones.ejecutar(avisos, "Prenda agregada", () -> api.crearVariante(completar(form)))) {
             avisos.addFlashAttribute("form", form);
             return "redirect:/admin/productos/" + productoId + "/prendas/nueva";
         }
@@ -145,7 +145,7 @@ public class ProductoAdminController {
     @PostMapping("/{productoId}/prendas/{prendaId}")
     public String actualizarPrenda(@PathVariable Long productoId, @PathVariable Long prendaId,
                                    Formularios.Variante form, RedirectAttributes avisos) {
-        if (!Acciones.ejecutar(avisos, "Prenda actualizada", () -> api.actualizarVariante(prendaId, form))) {
+        if (!Acciones.ejecutar(avisos, "Prenda actualizada", () -> api.actualizarVariante(prendaId, completar(form)))) {
             avisos.addFlashAttribute("form", form);
             return "redirect:/admin/productos/" + productoId + "/prendas/" + prendaId;
         }
@@ -162,5 +162,11 @@ public class ProductoAdminController {
     private static Formularios.Producto completar(Formularios.Producto f) {
         return new Formularios.Producto(f.nombre(), f.descripcion(), f.precioDesde(), f.descuentoPct(),
                 Boolean.TRUE.equals(f.activo()), f.lineaId());
+    }
+
+    private static Formularios.Variante completar(Formularios.Variante f) {
+        return new Formularios.Variante(f.productoId(), f.tallaBlusaId(), f.tallaPantalonId(), f.color(),
+                f.descripcion(), f.pieza(), f.tela(), f.genero(), f.precio(), Boolean.TRUE.equals(f.aplicaDescuento()),
+                f.costo(), f.origen(), f.stock(), f.stockMinimo());
     }
 }

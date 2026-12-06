@@ -15,8 +15,8 @@ Eureka, gateway, tres servicios y MySQL con Docker Compose.
 - Entidades `linea`, `producto` (A), `talla` (B), `variante` (C, con FK a producto y dos a talla), `enlace_campana` (D, con FK a producto) e `imagen_producto`.
 - CRUD de productos, líneas, tallas, variantes y enlaces; filtros del catálogo; subida de fotos al volumen `fotos`; stock bajo; reservar y liberar stock; enlaces cortos `/r/{codigo}` que cuentan clics.
 - Errores con un único formato JSON (400, 404, 409...) y documentación en Swagger.
-- Carga del inventario de enero de 2026: 19 productos, 71 variantes, 76 unidades. Solo se carga si la tabla está vacía.
-- Pruebas unitarias del lector del CSV (`LectorInventarioTest`).
+- Carga inicial desde `db/` (ver [Datos reales](#datos-reales-inventario-y-catálogo-2026-)). Solo se carga si la tabla está vacía.
+- Pruebas unitarias de la carga (`DatosInicialesTest`).
 
 **Cómo probarlo**
 
@@ -27,7 +27,6 @@ Eureka, gateway, tres servicios y MySQL con Docker Compose.
 **Decisiones propias**
 
 - **Un estilo en color y en blanco son dos productos.** La línea está en `producto`, y estilos como Coral Vital, Renova, Lyra y Clásico aparecen tanto en "Color" (Esencial) como en "Blancos" (Luz de Vida).
-- **El color se deduce de la descripción** ("Jogger verde oliva" → Verde oliva), porque hace falta para agrupar las fotos. La descripción completa se conserva. La variante de Esplendor XS "Polo bota ancha" no dice el color: quedó como **"Por confirmar"**.
 - Una blusa suelta no lleva talla de pantalón y un pantalón suelto no lleva talla de blusa: esas dos FK admiten vacío.
 - `precio_desde` se recalcula solo al cambiar las variantes, con el conjunto más barato.
 - Borrar un producto que ya tiene variantes solo lo desactiva; si no tiene, lo borra.
@@ -83,7 +82,7 @@ Invoke-RestMethod http://localhost:8080/api/usuarios/usuarios -Headers @{ Author
 - Solo se puede cancelar antes de enviar.
 - **Pagar con saldo a favor no crea movimiento de caja**: ese dinero ya había entrado con el pedido cancelado y se contaría dos veces.
 - **Una venta cuenta el día en que se termina de pagar.** Los separados no suman en "ventas" hasta completar el pago, pero sus abonos sí aparecen en la caja.
-- La ganancia solo resta los costos conocidos; el panel avisa cuántas prendas vendidas no tienen costo registrado. El CSV no trae costos, así que **hoy ninguna prenda lo tiene**.
+- La ganancia solo resta los costos conocidos; el panel avisa cuántas prendas vendidas no tienen costo registrado. El inventario no trae costos, así que **hoy ninguna prenda lo tiene**.
 - Se puede encargar una talla que no existe en el inventario. Se cobra el precio más alto de ese mismo modelo, color y tela, porque algunas tallas están rebajadas.
 - Columnas agregadas: en `pedido`, `modalidad` (separar o completo), `ciudad_envio` y `direccion_envio`; en `detalle_pedido`, `descripcion` y `por_encargo`.
 - Los descuentos adicionales y el valor del bordado solo los puede poner el personal. Un pedido hecho desde la tienda tampoco cambia los datos de una clienta ya registrada.
@@ -108,26 +107,57 @@ Invoke-RestMethod http://localhost:8080/api/usuarios/usuarios -Headers @{ Author
 
 **Decisiones propias**
 
-- **Mientras un producto no tenga fotos, la tienda muestra un dibujo del uniforme en su color**, con el aviso "Dibujo de referencia". Al subir la primera foto de ese color, el dibujo desaparece.
+- **Si un color no tiene foto, la tienda muestra un dibujo del uniforme en ese color**, con un aviso. Al subir la primera foto, el dibujo desaparece.
 - La ficha tiene un selector más, "Modelo", porque un mismo color puede venir en jogger, bota recta o solo blusa.
 - Las tallas sin stock se ven con línea punteada y se piden por encargo, incluso las que nunca han estado en el inventario.
 - El pedido se guarda al tocar "Enviar pedido por WhatsApp", aunque la persona no llegue a enviar el mensaje. Queda como Pendiente y no descuenta inventario.
 - Si la vendedora intenta abrir una sección que no le corresponde, vuelve a Pedidos.
 - La sesión del panel dura lo mismo que el token: 8 horas. Al reiniciar el contenedor `web` se cierran las sesiones y se vacían los carritos.
 
+## Datos reales: inventario y catálogo 2026 ✅
+
+**Hecho**
+
+- Inventario completo del PDF: 21 productos, 97 variantes y **105 unidades**, revisadas contra los subtotales de cada sección. El CSV anterior tenía 76: le faltaban toda la talla M (25), dos Lyra rojas en L, Imperium S y Lumina S.
+- Del catálogo: 81 fotos por color, precios, descuentos del 5 %, descripciones, logo, guía de tallas, Instagram, los dos celulares y "envíos nacionales gratis".
+- Los datos están en `db/productos.csv`, `db/inventario.csv` y `db/fotos.csv`, con las fotos en `db/fotos/`. La columna `nota` de `inventario.csv` explica cada diferencia entre los dos PDF y `precio_inventario` conserva el valor original.
+- Para volver a cargarlos hay que borrar los datos: `docker compose down -v` (**borra también pedidos, clientes y caja**) y luego `docker compose up --build`.
+
+**Decisiones propias**
+
+- **Precios:** manda el catálogo, que es lo que ve la clienta. Lo que no sale en el catálogo usa el precio del inventario, sin descuento.
+- **El 5 % se resta del precio del catálogo:** Aura de $189.000 queda en $179.550, muy cerca de los $180.000 del inventario.
+- **El descuento se puede quitar por prenda** (columna `aplica_descuento` de `variante`), porque dentro de Clásico y Azur hay prendas de Medellín sin descuento.
+- **Nombres:** cuando los PDF no coinciden, manda el catálogo.
+
+| En el inventario | En la tienda | Por qué |
+| --- | --- | --- |
+| Rosado estilo nuevo / Francia (XS, S, M) | Lumina | Mismo color y mismas tallas |
+| Jogger verde, Ímpetu XS | Ímpetu verde petróleo | Es el único verde del catálogo, en XS y M |
+| Negro jogger premium S, "Coral Vita" | Esencia Vital Premium | Mismo color, tela y talla |
+| Negro polo premium M, "Esplendor" | Signature negro | Mismo color, tela y talla |
+| Mandarino combinado con negro, "Nova" | Brisa | Es la blusa combinada de la foto |
+| Clásico blanco con líneas negras, "Medellín" | Clásico cruzado | Así se llama en el catálogo |
+
+- Las páginas 6 y 7 del inventario son notas de abonos con el nombre de una persona: no se cargaron.
+- Los PDF no se suben a GitHub: el catálogo pesa 108 MB y el límite es 100 MB.
+
 ## Qué falta
 
 **Confirmar con la dueña**
 
-- **Guía de tallas:** las medidas son de referencia, no las del molde de PiiEEL. Se cambian en `web/src/main/resources/application.yml`.
-- **Esplendor XS "Polo bota ancha":** falta el color. Está como "Por confirmar" y así se ve en la tienda.
+- **El 5 %:** ¿$189.000 es el precio antes o después del descuento? La tienda lo toma como antes.
+- **Fecha del inventario:** el archivo se llama "octubre 16 2026", pero adentro dice "enero 10-2026". Si es de enero, las unidades pueden haber cambiado.
+- **Nombres de la tabla anterior**, sobre todo los tres premium.
+- **Tallas XXS:** en el inventario cuestan $140.000 y en el catálogo lo mismo que las demás ($169.900 o $179.900). La tienda usa el catálogo.
+- **Esplendor XS:** el inventario no dice el color. Aparece como "Por confirmar".
+- **Brisa, página 46 del catálogo ($249.000):** tiene la misma foto que Nova ($239.000). Se cargó solo como Nova.
+- **Guía de tallas:** la cintura del pantalón dice 72 cm tanto en L como en XL. Puede ser un error del catálogo.
 - **Costos:** ninguna prenda tiene costo, así que la ganancia del panel es igual a las ventas hasta que se registren.
-- **Descuentos:** ningún producto tiene descuento, por eso el filtro "Con 5 % dto" sale vacío. Se pone en la edición de cada producto.
-- **Descripciones casi iguales** en el inventario ("con bolsillo", "con bolsillos") aparecen como modelos distintos. Se unen editando las prendas para que digan lo mismo.
 
 **Por hacer**
 
-- Subir las fotos reales de los productos.
+- Fotos que no están en el catálogo: Azur azul claro, Clásico rosado con gris y negro con gris, Dulce Esencia gris con azul, Lyra azul y mandarino, Nova con gris y Redondo.
 - Agregar las capturas al `README.md`.
 - Antes de publicar en internet: cambiar todas las claves del `.env`, poner https, agregar `COOKIE_SEGURA: "true"` al servicio `web` en `docker-compose.yml` y cambiar `TIENDA_URL` y `ENLACES_URL` por las direcciones públicas.
 - Programar copias de seguridad de la base de datos y de las fotos.

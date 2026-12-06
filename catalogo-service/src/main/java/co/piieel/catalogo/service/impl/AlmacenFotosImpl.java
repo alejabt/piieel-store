@@ -52,6 +52,14 @@ public class AlmacenFotosImpl implements AlmacenFotos {
     }
 
     @Override
+    public String importar(Path origen) throws IOException {
+        String archivo = origen.getFileName().toString();
+        String nombre = UUID.randomUUID() + archivo.substring(archivo.lastIndexOf('.'));
+        Files.copy(origen, carpeta.resolve(validar(nombre)));
+        return nombre;
+    }
+
+    @Override
     public Resource cargar(String nombre) {
         Path ruta = carpeta.resolve(validar(nombre));
         if (!Files.isRegularFile(ruta)) {

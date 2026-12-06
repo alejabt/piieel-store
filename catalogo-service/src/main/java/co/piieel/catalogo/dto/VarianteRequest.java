@@ -14,6 +14,7 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 
 /**
+ * Si no se envía aplicaDescuento, la prenda lleva el descuento de su producto.
  * En un CONJUNTO, si falta una de las dos tallas se usa la misma para ambas piezas.
  * En BLUSA solo cuenta tallaBlusaId y en PANTALON solo tallaPantalonId.
  */
@@ -28,6 +29,7 @@ public record VarianteRequest(
         @NotNull(message = "El género es obligatorio") Genero genero,
         @NotNull(message = "El precio es obligatorio")
         @Positive(message = "El precio debe ser mayor que cero") BigDecimal precio,
+        Boolean aplicaDescuento,
         @DecimalMin(value = "0", message = "El costo no puede ser negativo") BigDecimal costo,
         @NotNull(message = "El origen es obligatorio") Origen origen,
         @NotNull(message = "El stock es obligatorio")

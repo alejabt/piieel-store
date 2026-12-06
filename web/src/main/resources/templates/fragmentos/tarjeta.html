@@ -9,7 +9,7 @@
     <span class="nombre" th:text="${p.nombre}"></span>
     <span class="precio">
         Desde <strong th:text="${@formato.pesos(p.precioDesdeFinal)}"></strong>
-        <s th:if="${p.descuentoPct > 0}" th:text="${@formato.pesos(p.precioDesde)}"></s>
+        <s th:if="${p.precioDesdeFinal < p.precioDesde}" th:text="${@formato.pesos(p.precioDesde)}"></s>
     </span>
     <span class="muestras">
         <span class="muestra" th:each="color, n : ${p.colores}" th:if="${n.index < 6}" th:style="${@colores.estilo(color)}"

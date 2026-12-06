@@ -35,8 +35,8 @@ public interface Catalogo {
 
     record Variante(Long id, Long productoId, String productoNombre, boolean productoActivo, Talla tallaBlusa,
                     Talla tallaPantalon, String talla, String color, String descripcion, String pieza, String tela,
-                    String genero, BigDecimal precio, BigDecimal precioFinal, BigDecimal costo, String origen,
-                    int stock, int stockMinimo) {
+                    String genero, BigDecimal precio, boolean aplicaDescuento, BigDecimal precioFinal,
+                    BigDecimal costo, String origen, int stock, int stockMinimo) {
     }
 
     record Enlace(Long id, String codigo, String url, Long productoId, String productoNombre, String plataforma,

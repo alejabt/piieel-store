@@ -31,8 +31,9 @@ spring:
 piieel:
   fotos:
     carpeta: ${FOTOS_DIR:fotos}
-  inventario:
-    archivo: ${INVENTARIO_CSV:db/inventario-enero-2026.csv}
+  datos:
+    # CSV y fotos con los que arranca el catálogo la primera vez
+    carpeta: ${DATOS_DIR:db}
   tienda:
     # Página web de la tienda, a donde llevan los enlaces de campaña
     url: ${TIENDA_URL:http://localhost:8090}

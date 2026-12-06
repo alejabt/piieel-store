@@ -69,7 +69,7 @@ label > .form-control, label > .form-select { margin-top: .25rem; font-weight: 4
 .retrato { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: .5rem; background: var(--crema-2); }
 .retrato img { width: 100%; height: 100%; object-fit: cover; }
 .etiqueta {
-    position: absolute; top: .6rem; left: .6rem; padding: .15rem .55rem; border-radius: .25rem;
+    position: absolute; bottom: .6rem; left: .6rem; padding: .15rem .55rem; border-radius: .25rem;
     background: var(--dorado); color: #1C1605; font-size: .8rem; font-weight: 600;
 }
 .muestra {
@@ -82,7 +82,9 @@ label > .form-control, label > .form-select { margin-top: .25rem; font-weight: 4
 .tienda > main { flex: 1; width: 100%; padding-bottom: 3.5rem; }
 .cabecera { position: sticky; top: 0; z-index: 10; background: var(--crema); border-bottom: 1px solid var(--linea); }
 .cabecera nav { display: flex; align-items: center; gap: 1.1rem; min-height: 3.6rem; }
-.marca { font-size: 1.8rem; font-weight: 700; color: var(--petroleo); text-decoration: none; margin-right: auto; }
+.marca { display: inline-flex; align-items: center; gap: .5rem; font-size: 1.8rem; font-weight: 700; text-decoration: none; margin-right: auto; }
+.marca .emblema { width: 2.6rem; height: 2.6rem; }
+.marca .nombre { width: auto; height: 1.45rem; }
 .cabecera .enlace { color: var(--tinta); text-decoration: none; padding: .5rem 0; font-size: .95rem; }
 .cabecera .enlace.activo, .cabecera .enlace:hover { box-shadow: inset 0 -2px var(--dorado); }
 .bolsa { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--petroleo); font-size: 1.35rem; }
@@ -101,8 +103,9 @@ label > .form-control, label > .form-select { margin-top: .25rem; font-weight: 4
 .portada h1 { font-size: clamp(2.9rem, 13vw, 5.2rem); line-height: .95; color: var(--petroleo); max-width: 11ch; }
 .portada p { font-size: 1.1rem; max-width: 34ch; margin: 1rem 0 1.4rem; }
 .percha { display: flex; justify-content: center; align-items: end; border-bottom: 3px solid var(--dorado); }
-.percha .uniforme { width: 44%; height: auto; margin: -5% -4% -2%; }
-.percha .uniforme:nth-child(2) { width: 54%; z-index: 1; }
+.percha { gap: 2%; }
+.percha img { height: clamp(17rem, 78vw, 27rem); width: auto; }
+.percha img:nth-child(2) { height: clamp(19rem, 88vw, 31rem); }
 .linea { padding-top: 2.8rem; }
 .linea .titulo { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1rem; }
 .linea .titulo h2 { font-size: 2.1rem; margin: 0; }
@@ -110,7 +113,12 @@ label > .form-control, label > .form-select { margin-top: .25rem; font-weight: 4
 .linea .titulo a { flex: none; padding: .4rem 0; }
 .riel { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: .5rem; }
 .riel > * { scroll-snap-align: start; }
-.separar { margin-top: 3rem; padding-top: 1.6rem; }
+.unicos { margin-top: 3rem; padding: 2.4rem 0; background: var(--petroleo); color: #E4ECEC; }
+.unicos h2 { font-size: 2.1rem; color: #fff; margin-bottom: 1.2rem; }
+.unicos dl { display: grid; gap: 1.2rem 2.4rem; margin: 0; }
+.unicos dt { color: #E7CB85; }
+.unicos dd { margin: 0; }
+.separar { margin-top: 1.4rem; padding-top: 1.6rem; }
 .separar p { max-width: 52ch; }
 .separar h2 { font-size: 2.1rem; }
 
@@ -191,9 +199,15 @@ label > .form-control, label > .form-select { margin-top: .25rem; font-weight: 4
 .enviado { padding-top: 2.5rem; }
 .enviado .cuentas { margin: 1.6rem 0; max-width: 22rem; }
 .guia-tallas h2 { margin-top: 2rem; }
-.tabla-ancha { overflow-x: auto; }
+.medidas { table-layout: fixed; }
+.medidas th:first-child { width: 36%; }
+.medidas td { font-variant-numeric: tabular-nums; }
 .table { --bs-table-bg: transparent; }
 
+@media (max-width: 360px) {
+    .cabecera nav { gap: .7rem; }
+    .cabecera .marca .emblema { display: none; }
+}
 @media (min-width: 768px) {
     .cabecera nav { gap: 2rem; }
     .cuadricula { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem 1.5rem; }
@@ -201,6 +215,9 @@ label > .form-control, label > .form-select { margin-top: .25rem; font-weight: 4
     .portada .container { grid-template-columns: 1fr 1.1fr; align-items: center; padding-top: 2.6rem; }
     .portada .texto { padding-bottom: 2.6rem; }
     .percha { align-self: end; }
+    .percha img { height: 23rem; }
+    .percha img:nth-child(2) { height: 26rem; }
+    .unicos dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .filtros { grid-template-columns: 1fr auto; align-items: end; }
     .filtros label { flex: none; min-width: 9rem; }
     .ficha { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; padding-top: 2rem; }

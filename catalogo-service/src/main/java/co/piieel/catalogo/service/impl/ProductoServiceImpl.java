@@ -9,6 +9,7 @@ import co.piieel.catalogo.dto.ProductoResponse;
 import co.piieel.catalogo.dto.VarianteTiendaResponse;
 import co.piieel.catalogo.entity.ImagenProducto;
 import co.piieel.catalogo.entity.Linea;
+import co.piieel.catalogo.entity.Pieza;
 import co.piieel.catalogo.entity.Producto;
 import co.piieel.catalogo.entity.Talla;
 import co.piieel.catalogo.entity.Variante;
@@ -26,6 +27,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -147,11 +149,12 @@ public class ProductoServiceImpl implements ProductoService {
                 .flatMap(v -> Stream.of(v.getTallaBlusa(), v.getTallaPantalon()).filter(Objects::nonNull))
                 .sorted(Comparator.comparing(Talla::getOrden))
                 .map(Talla::getNombre).distinct().toList();
-        return new ProductoResponse(p.getId(), p.getNombre(), p.getDescripcion(), p.getPrecioDesde(),
-                p.getDescuentoPct(), Precios.conDescuento(p.getPrecioDesde(), p.getDescuentoPct()), p.isActivo(),
+        PrecioDesde desde = precioDesde(p);
+        return new ProductoResponse(p.getId(), p.getNombre(), p.getDescripcion(), desde.precio(),
+                p.getDescuentoPct(), desde.conDescuento(), p.isActivo(),
                 LineaResponse.de(p.getLinea()),
                 p.getImagenes().isEmpty() ? null : p.getImagenes().getFirst().getArchivo(),
-                p.getVariantes().stream().map(Variante::getColor).distinct().toList(),
+                colores(p),
                 tallas,
                 disponibles.stream().mapToInt(Variante::getStock).sum());
     }
@@ -176,13 +179,36 @@ public class ProductoServiceImpl implements ProductoService {
                     .add(ImagenResponse.de(imagen));
         }
 
-        List<ColorResponse> colores = variantesPorColor.entrySet().stream()
-                .map(e -> new ColorResponse(e.getKey(),
-                        imagenesPorColor.getOrDefault(e.getKey(), List.of()), e.getValue()))
+        List<ColorResponse> colores = colores(p).stream()
+                .map(color -> new ColorResponse(color,
+                        imagenesPorColor.getOrDefault(color, List.of()), variantesPorColor.get(color)))
                 .toList();
-        return new ProductoDetalleResponse(p.getId(), p.getNombre(), p.getDescripcion(), p.getPrecioDesde(),
-                p.getDescuentoPct(), Precios.conDescuento(p.getPrecioDesde(), p.getDescuentoPct()), p.isActivo(),
+        PrecioDesde desde = precioDesde(p);
+        return new ProductoDetalleResponse(p.getId(), p.getNombre(), p.getDescripcion(), desde.precio(),
+                p.getDescuentoPct(), desde.conDescuento(), p.isActivo(),
                 LineaResponse.de(p.getLinea()), colores, generales);
+    }
+
+    /** Los colores que tienen prendas. Primero los que tienen foto, en el orden de las fotos. */
+    private static List<String> colores(Producto p) {
+        List<String> conPrendas = p.getVariantes().stream().map(Variante::getColor).distinct().toList();
+        Stream<String> conFoto = p.getImagenes().stream().flatMap(imagen -> conPrendas.stream()
+                .filter(color -> color.equalsIgnoreCase(imagen.getColor())));
+        return Stream.concat(conFoto, conPrendas.stream()).distinct().toList();
+    }
+
+    private record PrecioDesde(BigDecimal precio, BigDecimal conDescuento) {
+    }
+
+    /** El del conjunto que termina saliendo más barato, porque no todas las prendas llevan el descuento. */
+    private static PrecioDesde precioDesde(Producto p) {
+        boolean hayConjuntos = p.getVariantes().stream().anyMatch(v -> v.getPieza() == Pieza.CONJUNTO);
+        return p.getVariantes().stream()
+                .filter(v -> !hayConjuntos || v.getPieza() == Pieza.CONJUNTO)
+                .min(Comparator.comparing(Variante::precioFinal))
+                .map(v -> new PrecioDesde(v.getPrecio(), v.precioFinal()))
+                .orElseGet(() -> new PrecioDesde(p.getPrecioDesde(),
+                        Precios.conDescuento(p.getPrecioDesde(), p.getDescuentoPct())));
     }
 
     private static int ordenTalla(Variante v) {

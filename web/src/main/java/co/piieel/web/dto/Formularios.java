@@ -18,8 +18,8 @@ public interface Formularios {
     }
 
     record Variante(Long productoId, Long tallaBlusaId, Long tallaPantalonId, String color, String descripcion,
-                    String pieza, String tela, String genero, BigDecimal precio, BigDecimal costo, String origen,
-                    Integer stock, Integer stockMinimo) {
+                    String pieza, String tela, String genero, BigDecimal precio, Boolean aplicaDescuento,
+                    BigDecimal costo, String origen, Integer stock, Integer stockMinimo) {
     }
 
     record Enlace(String codigo, Long productoId, String plataforma, String destino, Boolean activo) {

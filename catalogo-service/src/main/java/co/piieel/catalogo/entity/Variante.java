@@ -1,5 +1,6 @@
 package co.piieel.catalogo.entity;
 
+import co.piieel.catalogo.service.Precios;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -11,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.DynamicUpdate;
 
 import java.math.BigDecimal;
@@ -64,6 +66,11 @@ public class Variante {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal precio;
 
+    /** Algunas prendas de un modelo rebajado se venden a precio pleno, como las compradas para revender. */
+    @Column(name = "aplica_descuento", nullable = false)
+    @ColumnDefault("1")
+    private boolean aplicaDescuento = true;
+
     /** Puede no conocerse todavía. */
     @Column(precision = 12, scale = 2)
     private BigDecimal costo;
@@ -77,6 +84,15 @@ public class Variante {
 
     @Column(name = "stock_minimo", nullable = false)
     private int stockMinimo = 1;
+
+    /** Porcentaje que se le descuenta a esta prenda. */
+    public int descuentoPct() {
+        return aplicaDescuento ? producto.getDescuentoPct() : 0;
+    }
+
+    public BigDecimal precioFinal() {
+        return Precios.conDescuento(precio, descuentoPct());
+    }
 
     /** Talla para mostrar: "S" en un conjunto normal, "S-M" en tallas combinadas (blusa-pantalón). */
     public String tallaTexto() {
@@ -163,6 +179,14 @@ public class Variante {
 
     public void setPrecio(BigDecimal precio) {
         this.precio = precio;
+    }
+
+    public boolean isAplicaDescuento() {
+        return aplicaDescuento;
+    }
+
+    public void setAplicaDescuento(boolean aplicaDescuento) {
+        this.aplicaDescuento = aplicaDescuento;
     }
 
     public BigDecimal getCosto() {

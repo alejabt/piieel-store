@@ -36,12 +36,21 @@ spring:
 piieel:
   gateway-url: ${GATEWAY_URL:http://localhost:8080}
   whatsapp: ${WHATSAPP_NUMERO:573028219417}
-  # Medidas del cuerpo en centímetros. Son de referencia: cámbialas por las del molde real.
+  whatsapp2: "573146090617"
+  instagram: piieel_
+  # Guía de tallas del catálogo 2026: centímetros de la prenda en plano
   guia-tallas:
-    - { talla: XXS, busto: 78 – 81, cintura: 58 – 61, cadera: 84 – 87 }
-    - { talla: XS, busto: 82 – 85, cintura: 62 – 65, cadera: 88 – 91 }
-    - { talla: S, busto: 86 – 89, cintura: 66 – 69, cadera: 92 – 95 }
-    - { talla: M, busto: 90 – 94, cintura: 70 – 74, cadera: 96 – 100 }
-    - { talla: L, busto: 95 – 100, cintura: 75 – 80, cadera: 101 – 106 }
-    - { talla: XL, busto: 101 – 107, cintura: 81 – 87, cadera: 107 – 113 }
-    - { talla: XXL, busto: 108 – 114, cintura: 88 – 94, cadera: 114 – 120 }
+    tallas: [S, M, L, XL]
+    blusa:
+      - { nombre: Busto, cm: ["49", "51", "53", "55"] }
+      - { nombre: Largo, cm: ["63", "66", "68", "69"] }
+      - { nombre: Espalda, cm: ["37", "38", "41", "42"] }
+      - { nombre: Cintura, cm: ["43", "47", "49", "51"] }
+      - { nombre: Cadera, cm: ["50", "53", "56", "58"] }
+    pantalon:
+      - { nombre: Cintura, cm: ["64", "68", "72", "72"] }
+      - { nombre: Cadera, cm: ["49", "52", "57", "60"] }
+      - { nombre: Largo, cm: ["103", "104", "105", "108"] }
+      - { nombre: Bota recta, cm: ["18", "18,5", "19", "19"] }
+      - { nombre: Bota ancha, cm: ["25", "25", "26", "26"] }
+      - { nombre: Tiro, cm: ["27", "28", "31", "32"] }

@@ -25,6 +25,7 @@
         </label>
         <label>Descuento (%)
             <input class="form-control" name="descuentoPct" type="number" min="0" max="100" required th:value="${form.descuentoPct}">
+            <small>En cada prenda puedes indicar si lo lleva o no.</small>
         </label>
         <label th:if="${producto == null}">Precio desde
             <input class="form-control" name="precioDesde" type="number" min="0" step="any" inputmode="numeric" th:value="${@formato.numero(form.precioDesde)}">

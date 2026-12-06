@@ -7,7 +7,7 @@
 </head>
 <body class="entrada">
 <form th:action="@{/admin/login}" method="post" class="formulario">
-    <a class="marca" th:href="@{/}">PiiEEL</a>
+    <a th:replace="~{fragmentos/comunes :: marca(false)}"></a>
     <h1 class="h3 m-0">Entrar al panel</h1>
     <div class="alert alert-danger m-0" role="alert" th:if="${error}" th:text="${error}"></div>
     <div class="alert alert-warning m-0" role="status" th:if="${param.expirada}">Tu sesión venció. Entra de nuevo.</div>

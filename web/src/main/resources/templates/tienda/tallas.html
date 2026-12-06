@@ -4,30 +4,29 @@
 <body>
 <main id="contenido" class="container angosto guia-tallas">
     <h1>Guía de tallas</h1>
-    <p>Mídete con una cinta métrica, sin apretar, y busca tus medidas en la tabla. Están en centímetros.</p>
-    <div class="tabla-ancha">
-        <table class="table">
-            <thead><tr><th scope="col">Talla</th><th scope="col">Busto</th><th scope="col">Cintura</th><th scope="col">Cadera</th></tr></thead>
+    <p>Son las medidas de la prenda extendida sobre una mesa, en centímetros. Compáralas con un uniforme que te quede bien.</p>
+
+    <th:block th:each="pieza : ${ {'Blusa', 'Pantalón'} }" th:with="filas=${pieza == 'Blusa' ? guia.blusa : guia.pantalon}">
+        <h2 th:text="${pieza}"></h2>
+        <table class="table medidas">
+            <thead><tr><th scope="col">Medida</th><th scope="col" th:each="t : ${guia.tallas}" th:text="${t}"></th></tr></thead>
             <tbody>
-            <tr th:each="m : ${medidas}">
-                <th scope="row" th:text="${m.talla}"></th>
-                <td th:text="${m.busto}"></td><td th:text="${m.cintura}"></td><td th:text="${m.cadera}"></td>
-            </tr>
+            <tr th:each="m : ${filas}"><th scope="row" th:text="${m.nombre}"></th><td th:each="v : ${m.cm}" th:text="${v}"></td></tr>
             </tbody>
         </table>
-    </div>
-    <p><small>Son medidas de referencia y pueden variar un poco según el modelo.</small></p>
+    </th:block>
+    <p><small>Pueden variar entre 1 y 2 cm. La tela tiene una ligera elasticidad.</small></p>
 
-    <h2>Cómo medirte</h2>
-    <dl>
-        <dt>Busto</dt><dd>Alrededor de la parte más ancha del pecho.</dd>
-        <dt>Cintura</dt><dd>En la parte más angosta del torso, un poco arriba del ombligo.</dd>
-        <dt>Cadera</dt><dd>Alrededor de la parte más ancha, con los pies juntos.</dd>
-    </dl>
+    <h2>¿Qué talla elegir?</h2>
+    <ul>
+        <li>Si lo prefieres ceñido al cuerpo, tu talla habitual.</li>
+        <li>Si lo prefieres cómodo u holgado, una talla más de la que usas.</li>
+        <li>Si tus medidas están entre dos tallas, la más grande.</li>
+    </ul>
 
-    <h2>¿Blusa y pantalón en tallas distintas?</h2>
-    <p>También se puede. Escríbenos y lo hacemos por encargo.</p>
-    <a class="btn btn-whatsapp" th:href="|https://wa.me/${whatsapp}?text=Hola%20PiiEEL%2C%20necesito%20ayuda%20con%20mi%20talla|">
+    <h2>¿Usas XXS, XS o XXL, o blusa y pantalón en tallas distintas?</h2>
+    <p>Escríbenos y te ayudamos. También lo podemos hacer por encargo.</p>
+    <a class="btn btn-whatsapp" th:href="|https://wa.me/${tienda.whatsapp}?text=Hola%20PiiEEL%2C%20necesito%20ayuda%20con%20mi%20talla|">
         <i class="bi bi-whatsapp" aria-hidden="true"></i> Preguntar por mi talla
     </a>
 </main>

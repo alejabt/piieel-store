@@ -80,4 +80,9 @@ public class Formato {
     public String whatsapp(String telefono) {
         return "https://wa.me/" + (telefono.length() == 10 ? "57" + telefono : telefono);
     }
+
+    /** "573028219417" como "302 821 9417". */
+    public String celular(String telefono) {
+        return telefono.replaceFirst("^57(\\d{3})(\\d{3})(\\d{4})$", "$1 $2 $3");
+    }
 }

@@ -42,6 +42,7 @@
         <form class="caja-datos" id="datos" th:action="@{/carrito/enviar}" method="post" data-unico>
             <dl class="cuentas">
                 <div th:if="${descuento.signum() > 0}"><dt>Descuento</dt><dd th:text="|-${@formato.pesos(descuento)}|"></dd></div>
+                <div><dt>Envío nacional</dt><dd>Gratis</dd></div>
                 <div class="total"><dt>Total</dt><dd th:text="${@formato.pesos(total)}"></dd></div>
             </dl>
 

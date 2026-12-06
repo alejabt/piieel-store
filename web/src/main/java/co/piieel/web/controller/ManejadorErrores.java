@@ -41,7 +41,7 @@ public class ManejadorErrores {
         respuesta.setStatus(estado);
         // Spring no agrega los datos comunes al modelo cuando atiende un error
         modelo.addAttribute("unidadesCarrito", comunes.unidadesCarrito());
-        modelo.addAttribute("whatsapp", comunes.whatsapp());
+        modelo.addAttribute("tienda", comunes.tienda());
         modelo.addAttribute("status", estado);
         modelo.addAttribute("mensaje", mensaje);
         return "error";

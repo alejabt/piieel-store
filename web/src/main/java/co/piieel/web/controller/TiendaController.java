@@ -65,7 +65,7 @@ public class TiendaController {
 
     @GetMapping("/tallas")
     public String tallas(Model modelo) {
-        modelo.addAttribute("medidas", propiedades.guiaTallas());
+        modelo.addAttribute("guia", propiedades.guiaTallas());
         return "tienda/tallas";
     }
 }

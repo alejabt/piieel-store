@@ -55,6 +55,8 @@ docker compose up --build
 
 La primera vez tarda varios minutos porque descarga las imágenes y compila cada servicio. Cuando termine, espera cerca de un minuto a que los servicios se registren en Eureka.
 
+El catálogo arranca con los datos reales de PiiEEL que están en `db/`: 21 modelos, 105 unidades y 81 fotos.
+
 Antes de usar la tienda de verdad, cambia las claves del archivo `.env`.
 
 Para apagar todo: `Ctrl + C` y luego `docker compose down`. Los datos y las fotos se conservan.

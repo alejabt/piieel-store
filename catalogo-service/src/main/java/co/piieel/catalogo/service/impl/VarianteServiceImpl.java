@@ -71,10 +71,10 @@ public class VarianteServiceImpl implements VarianteService {
         String primera = nombreTalla(partes[0]);
         String segunda = partes.length == 2 ? nombreTalla(partes[1]) : primera;
         // Las tallas de saldo pueden tener precio rebajado: un encargo se cobra al precio pleno del color
-        BigDecimal precio = variantes.precioMaximo(v.getProducto().getId(), v.getColor(), v.getTela(),
-                v.getPieza(), v.getGenero());
+        Variante referencia = variantes.findFirstByProductoIdAndColorAndTelaAndPiezaAndGeneroOrderByPrecioDesc(
+                v.getProducto().getId(), v.getColor(), v.getTela(), v.getPieza(), v.getGenero()).orElse(v);
         return VarianteResponse.de(v)
-                .porEncargo(primera.equals(segunda) ? primera : primera + "-" + segunda, precio);
+                .porEncargo(primera.equals(segunda) ? primera : primera + "-" + segunda, referencia);
     }
 
     @Override
@@ -146,6 +146,7 @@ public class VarianteServiceImpl implements VarianteService {
         v.setTela(datos.tela());
         v.setGenero(datos.genero());
         v.setPrecio(datos.precio());
+        v.setAplicaDescuento(datos.aplicaDescuento() == null || datos.aplicaDescuento());
         v.setCosto(datos.costo());
         v.setOrigen(datos.origen());
         v.setStock(datos.stock());

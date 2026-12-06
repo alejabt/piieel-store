@@ -30,3 +30,6 @@ replay_pid*
 target/
 .idea/
 *.iml
+
+# Documentos originales del negocio: el catálogo pesa más de lo que acepta GitHub y el inventario tiene notas privadas
+*.pdf

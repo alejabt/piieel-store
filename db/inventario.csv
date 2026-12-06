@@ -1,0 +1,98 @@
+linea,estilo,color,descripcion,talla,pieza,tela,genero,unidades,precio,con_descuento,origen,precio_inventario,nota
+Esencial,Coral Vital,Salmón,,XXS,BLUSA,ESTANDAR,MUJER,1,50000,no,PROPIO,50000,
+Esencial,Renova,Fucsia,Cruzado,XXS,CONJUNTO,ESTANDAR,MUJER,1,179900,si,PROPIO,140000,
+Esencial,Coral Vital,Salmón,,XS,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,170000,
+Esencial,Ímpetu,Verde petróleo,"Jogger, cuello V",XS,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,170000,"El inventario dice JOGGER VERDE; el catálogo solo tiene Ímpetu en verde petróleo, tallas XS y M"
+Esencial,Azur,Azul cielo,,XS,CONJUNTO,ESTANDAR,MUJER,1,170000,no,PROPIO,170000,"El catálogo solo publica la talla S, que es la de Medellín"
+Esencial,Esplendor,Por confirmar,"Polo, bota ancha",XS,CONJUNTO,ESTANDAR,MUJER,1,170000,no,PROPIO,170000,El inventario no dice el color
+Esencial,Azur,Verde oliva,Cuello militar con cierre,XS,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,170000,
+Esencial,Esencia Vital,Verde oliva,Jogger,XS,CONJUNTO,ESTANDAR,MUJER,1,179900,no,PROPIO,170000,El inventario dice JOGGEER
+Esencial,Lumina,Rosado,,XS,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,170000,"El inventario dice ROSADO ESTILO NUEVO, sin nombre; en el catálogo es Lumina"
+Esencial,Lyra,Rojo,Cierre corto sin bolsillos,S,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,180000,
+Esencial,Lyra,Rojo,Cierre corto con bolsillos,S,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,180000,
+Esencial,Esplendor,Magenta con gris,"Polo, bota ancha",S,CONJUNTO,ESTANDAR,MUJER,2,189900,si,PROPIO,180000,
+Esencial,Aura,Negro,Elegante,S,CONJUNTO,ESTANDAR,MUJER,1,189000,si,PROPIO,180000,
+Esencial,Clásico,Negro,Cuello V,S,CONJUNTO,ESTANDAR,MUJER,1,179900,si,PROPIO,180000,
+Esencial,Clásico,Palo de rosa,Cuello V,S,CONJUNTO,ESTANDAR,MUJER,1,179900,si,PROPIO,180000,
+Esencial,Clásico,Azul rey,Cuello V,S,CONJUNTO,ESTANDAR,MUJER,1,179900,si,PROPIO,180000,
+Esencial,Clásico,Índigo,Cuello V,S,CONJUNTO,ESTANDAR,MUJER,1,169900,si,PROPIO,140000,
+Esencial,Clásico,Verde oliva,Cuello V,S,CONJUNTO,ESTANDAR,MUJER,1,179900,si,PROPIO,180000,
+Esencial,Esencia Vital,Lila,Jogger,S,CONJUNTO,ESTANDAR,MUJER,2,179900,no,PROPIO,180000,
+Esencial,Esencia Vital,Verde oliva,Jogger,S,CONJUNTO,ESTANDAR,MUJER,1,179900,no,PROPIO,180000,
+Esencial,Esencia Vital,Rosado,Jogger,S,CONJUNTO,ESTANDAR,MUJER,1,179900,no,PROPIO,180000,
+Esencial,Dulce Esencia,Azul cielo oscuro,,S,CONJUNTO,ESTANDAR,MUJER,1,189000,si,PROPIO,180000,
+Esencial,Dulce Esencia,Fucsia con negro,,S,CONJUNTO,ESTANDAR,MUJER,2,189000,si,PROPIO,180000,
+Esencial,Dulce Esencia,Verde oliva con gris,,S,CONJUNTO,ESTANDAR,MUJER,1,189000,si,PROPIO,180000,
+Esencial,Azur,Azul cielo,Cuello militar,S,CONJUNTO,ESTANDAR,MUJER,1,159900,no,REVENTA,150000,
+Esencial,Azur,Verde oliva,Cuello militar,S,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,180000,
+Esencial,Imperium,Verde petróleo,"Polo, pantalón elegante",S,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,180000,
+Esencial,Lumina,Rosado,,S,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,180000,El inventario dice FRANNCIA
+Esencial,Clásico,Negro,Cuello V,M,CONJUNTO,ESTANDAR,MUJER,1,179900,si,PROPIO,180000,
+Esencial,Clásico,Azul con negro,"Blusa azul, pantalón negro",M,CONJUNTO,ESTANDAR,MUJER,1,159900,no,REVENTA,150000,
+Esencial,Clásico,Aguamarina,Cuello V,M,CONJUNTO,ESTANDAR,MUJER,1,179900,si,PROPIO,180000,
+Esencial,Clásico,Rosado con gris,"Blusa rosada, pantalón gris",M,CONJUNTO,ESTANDAR,MUJER,1,150000,no,REVENTA,150000,No está en el catálogo
+Esencial,Clásico,Verde oliva,Cuello V,M,CONJUNTO,ESTANDAR,MUJER,1,179900,si,PROPIO,180000,
+Esencial,Ímpetu,Verde petróleo,"Jogger, cuello V",M,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,150000,
+Esencial,Coral Vital,Salmón,Jogger,M,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,160000,
+Esencial,Azur,Verde oliva,Cuello militar,M,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,180000,
+Esencial,Aura,Lila con negro,Elegante,M,CONJUNTO,ESTANDAR,MUJER,1,189000,si,PROPIO,180000,
+Esencial,Aura,Verde oliva,Elegante,M,CONJUNTO,ESTANDAR,MUJER,2,189000,si,PROPIO,180000,
+Esencial,Aura,Verde Sena,Elegante,M,CONJUNTO,ESTANDAR,MUJER,2,189000,si,PROPIO,180000,
+Esencial,Dulce Esencia,Fucsia con negro,,M,CONJUNTO,ESTANDAR,MUJER,2,189000,si,PROPIO,180000,
+Esencial,Dulce Esencia,Azul cielo oscuro,,M,CONJUNTO,ESTANDAR,MUJER,1,189000,si,PROPIO,180000,
+Esencial,Dulce Esencia,Lila con rosado,,M,CONJUNTO,ESTANDAR,MUJER,1,189000,si,PROPIO,180000,
+Esencial,Dulce Esencia,Café con abano,,M,CONJUNTO,ESTANDAR,MUJER,1,189000,si,PROPIO,180000,
+Esencial,Imperium,Verde petróleo,"Polo, pantalón elegante",M,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,180000,
+Esencial,Esplendor,Negro,"Polo, bota ancha",M,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,180000,
+Esencial,Esplendor,Palo de rosa,"Polo, bota ancha",M,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,180000,
+Esencial,Esplendor,Verde oliva,"Polo, bota ancha",M,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,180000,
+Esencial,Esplendor,Abano con café,"Polo, bota ancha",M,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,180000,
+Esencial,Lumina,Rosado,,M,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,180000,"El inventario dice FRANCIA, rosado estilo nuevo"
+Esencial,Esencia Vital,Verde oliva,Jogger,M,CONJUNTO,ESTANDAR,MUJER,1,179900,no,PROPIO,180000,
+Esencial,Lyra,Rojo,Cierre corto con bolsillos,L,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,180000,
+Esencial,Lyra,Rojo,Cierre corto sin bolsillos,L,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,180000,
+Esencial,Clásico,Índigo,Cuello V,L,CONJUNTO,ESTANDAR,MUJER,1,169900,si,REVENTA,180000,
+Esencial,Dulce Esencia,Fucsia con negro,,L,CONJUNTO,ESTANDAR,MUJER,1,189000,si,PROPIO,180000,
+Esencial,Imperium,Verde petróleo,"Polo, pantalón elegante",L,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,180000,
+Esencial,Renova,Fucsia,Cruzado,L,CONJUNTO,ESTANDAR,MUJER,1,179900,si,PROPIO,180000,
+Esencial,Renova,Verde oliva,Cruzado,L,CONJUNTO,ESTANDAR,MUJER,1,179900,si,PROPIO,180000,
+Esencial,Azur,Azul claro,Cuello militar,L,CONJUNTO,ESTANDAR,MUJER,1,180000,no,REVENTA,180000,No está en el catálogo
+Esencial,Coral Vital,Salmón,Jogger,L,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,170000,
+Esencial,Coral Vital,Salmón,,XL,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,170000,
+Esencial,Lyra,Rojo,Cierre corto con bolsillos,XL,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,180000,
+Esencial,Renova,Verde oliva,Cruzado,XL,CONJUNTO,ESTANDAR,MUJER,1,179900,si,PROPIO,180000,
+Esencial,Renova,Fucsia,Cruzado,L-XXL,CONJUNTO,ESTANDAR,MUJER,1,179900,si,PROPIO,180000,Blusa L y pantalón XXL
+Esencial,Azur,Palo de rosa,Cuello militar,S-M,CONJUNTO,ESTANDAR,MUJER,1,189900,si,PROPIO,180000,
+Esencial,Dulce Esencia,Café con abano,,S-M,CONJUNTO,ESTANDAR,MUJER,1,189000,si,PROPIO,180000,
+Esencial,Dulce Esencia,Gris con azul cielo oscuro,,L-M,CONJUNTO,ESTANDAR,MUJER,1,180000,no,PROPIO,180000,No está en el catálogo
+Esencial,Lyra,Azul cielo oscuro,Cierre corto,L-M,CONJUNTO,ESTANDAR,MUJER,1,180000,no,PROPIO,180000,No está en el catálogo
+Esencial,Clásico,Negro,,M,CONJUNTO,ESTANDAR,HOMBRE,1,180000,no,PROPIO,180000,
+Esencial,Clásico,Negro con gris,,M,CONJUNTO,ESTANDAR,HOMBRE,1,180000,no,PROPIO,180000,
+Esencial,Redondo,Negro con gris,Cuello redondo,M,CONJUNTO,ESTANDAR,HOMBRE,1,180000,no,PROPIO,180000,No está en el catálogo
+Esencial,Aura,Negro,Elegante,XS,CONJUNTO,PREMIUM,MUJER,1,239000,no,PROPIO,239000,En tela premium no está en el catálogo
+Esencial,Aura,Negro,Elegante,S,CONJUNTO,PREMIUM,MUJER,1,239000,no,PROPIO,239000,En tela premium no está en el catálogo
+Esencial,Aura,Negro,Elegante,L,CONJUNTO,PREMIUM,MUJER,1,239000,no,PROPIO,239000,En tela premium no está en el catálogo
+Premium,Esencia Vital Premium,Negro,Jogger,S,CONJUNTO,PREMIUM,MUJER,1,239000,no,PROPIO,239000,El inventario dice CORAL VITA; el jogger negro premium talla S del catálogo es Esencia Vital Premium
+Premium,Signature,Negro,"Polo, bota ancha",M,CONJUNTO,PREMIUM,MUJER,1,249000,no,PROPIO,239000,El inventario dice ESPLENDOR; el polo negro premium talla M del catálogo es Signature
+Premium,Nova,Mandarino con negro,Cierre corto,M,CONJUNTO,PREMIUM,MUJER,1,239000,no,PROPIO,239000,
+Premium,Nova,Mandarino con gris,Cierre corto,M,CONJUNTO,PREMIUM,MUJER,1,239000,no,PROPIO,239000,El catálogo solo muestra la de detalles negros
+Premium,Brisa,Mandarino con negro,Blusa combinada,M,CONJUNTO,PREMIUM,MUJER,1,239900,no,PROPIO,239000,El inventario dice NOVA; la blusa combinada con negro del catálogo es Brisa
+Premium,Signature,Mandarino,"Polo, bota ancha",M,CONJUNTO,PREMIUM,MUJER,1,249900,no,PROPIO,239000,
+Esencial,Lyra,Mandarino,Cierre corto con bolsillos,L,CONJUNTO,PREMIUM,MUJER,1,239000,no,PROPIO,239000,En tela premium no está en el catálogo
+Luz de Vida,Coral Vital,Blanco,"Cuello bandeja, jogger",XXS,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,140000,
+Luz de Vida,Renova,Blanco,Cruzado,XXS,CONJUNTO,ESTANDAR,MUJER,1,179900,no,PROPIO,140000,
+Luz de Vida,Coral Vital,Blanco,"Cuello bandeja, jogger",XS,CONJUNTO,ESTANDAR,MUJER,2,169900,no,PROPIO,170000,
+Luz de Vida,Coral Vital,Blanco,"Cuello bandeja, bota recta",XS,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,170000,
+Luz de Vida,Renova,Blanco,Cruzado,XS,CONJUNTO,ESTANDAR,MUJER,1,179900,no,PROPIO,170000,
+Luz de Vida,Lyra,Blanco,Cierre corto con bolsillos,XS,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,170000,
+Luz de Vida,Coral Vital,Blanco,"Cuello bandeja, bota recta",S,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,170000,
+Luz de Vida,Lyra,Blanco,"Cierre corto con bolsillos, jogger",S,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,170000,
+Luz de Vida,Renova,Blanco,Cruzado,S,CONJUNTO,ESTANDAR,MUJER,1,179900,no,PROPIO,170000,
+Luz de Vida,Clásico cruzado,Blanco con negro,Líneas negras,M,CONJUNTO,ESTANDAR,MUJER,1,169900,no,REVENTA,150000,
+Luz de Vida,Lyra,Blanco,Cierre corto con bolsillos,M,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,170000,
+Luz de Vida,Coral Vital,Blanco,"Cuello bandeja, jogger",M,CONJUNTO,ESTANDAR,MUJER,2,169900,no,PROPIO,170000,
+Luz de Vida,Renova,Blanco,Cruzado,M,CONJUNTO,ESTANDAR,MUJER,1,179900,no,PROPIO,170000,
+Luz de Vida,Coral Vital,Blanco,"Cuello bandeja, jogger",L,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,170000,
+Luz de Vida,Lyra,Blanco,Cierre corto con bolsillos,XL,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,170000,
+Luz de Vida,Coral Vital,Blanco,"Cuello bandeja, jogger",XL,CONJUNTO,ESTANDAR,MUJER,1,169900,no,PROPIO,170000,
+Luz de Vida,Coral Vital,Blanco,Cuello bandeja,L,BLUSA,ESTANDAR,MUJER,1,80000,no,PROPIO,80000,
