@@ -30,3 +30,28 @@ Eureka, gateway, tres servicios y MySQL con Docker Compose.
 - La ficha pública no muestra costo, origen ni stock mínimo; esos datos solo salen en `/variantes`.
 - Endpoints agregados: `PATCH /variantes/{id}/stock` (botones − y + del inventario), `GET /variantes/{id}/encargo?talla=` (cotiza una talla que no existe en inventario) y `DELETE /productos/{id}/imagenes/{imagenId}`.
 - Un enlace de campaña desactivado lleva al catálogo en vez de mostrar un error, y no suma clic.
+
+## Fase 4 · Usuarios y seguridad ✅
+
+**Hecho**
+
+- Entidad `usuario` con contraseña BCrypt, login con JWT HS256 de 8 horas y bloqueo de 15 minutos al quinto intento fallido.
+- CRUD de usuarios solo para ADMIN. El primer ADMIN se crea al arrancar con `ADMIN_EMAIL` y `ADMIN_PASSWORD`.
+- El gateway valida el token en cada petición: 401 sin token, 403 sin permiso. `reservar` y `liberar` quedan bloqueadas desde afuera, incluso para la administradora.
+- Claves en `.env` (no se sube); `.env.example` con valores de muestra.
+- Pruebas unitarias del bloqueo de cuenta y de las reglas de acceso.
+
+**Cómo probarlo** (PowerShell)
+
+```powershell
+$login = Invoke-RestMethod http://localhost:8080/api/usuarios/auth/login -Method Post -ContentType application/json -Body '{"email":"admin@piieel.co","password":"PiiEEL-prueba-2026"}'
+Invoke-RestMethod http://localhost:8080/api/usuarios/usuarios -Headers @{ Authorization = "Bearer $($login.token)" }
+```
+
+**Decisiones propias**
+
+- **Permisos del VENDEDOR:** puede ver el catálogo, ajustar stock y manejar pedidos, pagos y clientes. No puede borrar nada, editar productos, ver la caja ni los reportes, ni administrar usuarios. Está todo en `ReglasAcceso` del gateway.
+- El gateway le pasa a cada servicio el correo y el rol en las cabeceras `X-Usuario-Email` y `X-Usuario-Rol`, y borra las que lleguen de afuera.
+- El gateway rechaza rutas con `..`, `;`, `%` o `//`, porque permitirían disfrazar una ruta protegida como pública.
+- Siempre debe quedar al menos un administrador activo.
+- Si se desactiva un usuario, su token sigue sirviendo hasta que venza (máximo 8 horas).

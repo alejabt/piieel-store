@@ -23,6 +23,9 @@
 hs_err_pid*
 replay_pid*
 
+# Claves reales: solo se sube .env.example
+.env
+
 # Maven e IntelliJ
 target/
 .idea/

@@ -4,6 +4,9 @@ server:
 spring:
   application:
     name: gateway-service
+  config:
+    # Al correr desde IntelliJ toma las claves del .env del repositorio; en Docker las pone docker-compose.yml
+    import: "optional:file:.env[.properties],optional:file:../.env[.properties]"
   cloud:
     loadbalancer:
       cache:
@@ -30,6 +33,11 @@ spring:
               uri: lb://ventas-service
               predicates:
                 - Path=/api/ventas/**
+
+piieel:
+  jwt:
+    # El mismo secreto con el que usuarios-service firma los tokens
+    secreto: ${JWT_SECRET}
 
 eureka:
   client:

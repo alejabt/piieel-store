@@ -1,14 +1,16 @@
 # PiiEEL Store: todo el sistema arranca con
+#   copy .env.example .env        (solo la primera vez)
 #   docker compose up --build
+# Las claves salen del archivo .env, que no se sube a GitHub.
 
 services:
   mysql:
     image: mysql:8.4
     container_name: piieel-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: root123
-      MYSQL_USER: piieel
-      MYSQL_PASSWORD: piieel123
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Falta el archivo .env. Copialo con copy .env.example .env}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
       TZ: America/Bogota
     ports:
       - "3308:3306"   # 3308 en tu PC para no chocar con XAMPP (3307) ni con el otro MySQL (3306)
@@ -16,7 +18,7 @@ services:
       - mysql-data:/var/lib/mysql
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -33,6 +35,7 @@ services:
     environment:
       TZ: America/Bogota
       EUREKA_URL: http://eureka-server:8761/eureka
+      JWT_SECRET: ${JWT_SECRET}
     ports:
       - "8080:8080"
     depends_on:
@@ -45,6 +48,11 @@ services:
     environment:
       TZ: America/Bogota
       DB_URL: jdbc:mysql://mysql:3306/db_usuarios
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       EUREKA_URL: http://eureka-server:8761/eureka
     ports:
       - "8081:8081"
@@ -64,6 +72,11 @@ services:
     environment:
       TZ: America/Bogota
       DB_URL: jdbc:mysql://mysql:3306/db_catalogo
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      WHATSAPP_NUMERO: ${WHATSAPP_NUMERO}
+      TIENDA_URL: ${TIENDA_URL}
+      ENLACES_URL: ${ENLACES_URL}
       EUREKA_URL: http://eureka-server:8761/eureka
     ports:
       - "8082:8082"
@@ -82,6 +95,9 @@ services:
     environment:
       TZ: America/Bogota
       DB_URL: jdbc:mysql://mysql:3306/db_ventas
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      WHATSAPP_NUMERO: ${WHATSAPP_NUMERO}
       EUREKA_URL: http://eureka-server:8761/eureka
     ports:
       - "8083:8083"
