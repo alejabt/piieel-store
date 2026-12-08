@@ -149,6 +149,7 @@ public class CargaInicial implements CommandLineRunner {
         variante.setGenero(Genero.valueOf(fila.get("genero")));
         variante.setPrecio(new BigDecimal(fila.get("precio")));
         variante.setAplicaDescuento(fila.get("con_descuento").equals("si"));
+        variante.setCosto(fila.get("costo").isEmpty() ? null : new BigDecimal(fila.get("costo")));
         variante.setOrigen(Origen.valueOf(fila.get("origen")));
         variante.setStock(Integer.parseInt(fila.get("unidades")));
         variante.setStockMinimo(1);

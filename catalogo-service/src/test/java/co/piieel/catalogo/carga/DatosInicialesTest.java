@@ -41,14 +41,27 @@ class DatosInicialesTest {
 
     @Test
     void elDescuentoDelProductoSoloSeAplicaALasPrendasMarcadas() {
-        assertThat(crear("con_descuento", "si").precioFinal()).isEqualByComparingTo("179550");
+        assertThat(crear("con_descuento", "si").precioFinal()).isEqualByComparingTo("179600");
         assertThat(crear("con_descuento", "no").precioFinal()).isEqualByComparingTo("189000");
+    }
+
+    @Test
+    void elPrecioConDescuentoSeRedondeaALaCentena() {
+        assertThat(crear("precio", "189900").precioFinal()).isEqualByComparingTo("180400");
+        assertThat(crear("precio", "179900").precioFinal()).isEqualByComparingTo("170900");
+    }
+
+    @Test
+    void elCostoPuedeQuedarVacio() {
+        assertThat(crear("costo", "80000").getCosto()).isEqualByComparingTo("80000");
+        assertThat(crear("costo", "").getCosto()).isNull();
     }
 
     private static Variante crear(String columna, String valor) {
         Map<String, String> fila = new HashMap<>(Map.of("color", "Negro", "descripcion", "", "talla", "S",
                 "pieza", "CONJUNTO", "tela", "ESTANDAR", "genero", "MUJER", "unidades", "1", "precio", "189000",
                 "con_descuento", "si", "origen", "PROPIO"));
+        fila.put("costo", "80000");
         fila.put(columna, valor);
         Producto producto = new Producto();
         producto.setDescuentoPct(5);

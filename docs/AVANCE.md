@@ -82,7 +82,7 @@ Invoke-RestMethod http://localhost:8080/api/usuarios/usuarios -Headers @{ Author
 - Solo se puede cancelar antes de enviar.
 - **Pagar con saldo a favor no crea movimiento de caja**: ese dinero ya había entrado con el pedido cancelado y se contaría dos veces.
 - **Una venta cuenta el día en que se termina de pagar.** Los separados no suman en "ventas" hasta completar el pago, pero sus abonos sí aparecen en la caja.
-- La ganancia solo resta los costos conocidos; el panel avisa cuántas prendas vendidas no tienen costo registrado. El inventario no trae costos, así que **hoy ninguna prenda lo tiene**.
+- La ganancia solo resta los costos conocidos; el panel avisa cuántas prendas vendidas no tienen costo registrado. Hoy no lo tienen las blusas sueltas ni los encargos en una talla que no está en el inventario.
 - Se puede encargar una talla que no existe en el inventario. Se cobra el precio más alto de ese mismo modelo, color y tela, porque algunas tallas están rebajadas.
 - Columnas agregadas: en `pedido`, `modalidad` (separar o completo), `ciudad_envio` y `direccion_envio`; en `detalle_pedido`, `descripcion` y `por_encargo`.
 - Los descuentos adicionales y el valor del bordado solo los puede poner el personal. Un pedido hecho desde la tienda tampoco cambia los datos de una clienta ya registrada.
@@ -118,7 +118,7 @@ Invoke-RestMethod http://localhost:8080/api/usuarios/usuarios -Headers @{ Author
 
 **Hecho**
 
-- Inventario completo del PDF: 21 productos, 97 variantes y **105 unidades**, revisadas contra los subtotales de cada sección. El CSV anterior tenía 76: le faltaban toda la talla M (25), dos Lyra rojas en L, Imperium S y Lumina S.
+- Inventario completo del PDF: 22 productos, 97 variantes y **105 unidades**, revisadas contra los subtotales de cada sección. El CSV anterior tenía 76: le faltaban toda la talla M (25), dos Lyra rojas en L, Imperium S y Lumina S.
 - Del catálogo: 81 fotos por color, precios, descuentos del 5 %, descripciones, logo, guía de tallas, Instagram, los dos celulares y "envíos nacionales gratis".
 - Los datos están en `db/productos.csv`, `db/inventario.csv` y `db/fotos.csv`, con las fotos en `db/fotos/`. La columna `nota` de `inventario.csv` explica cada diferencia entre los dos PDF y `precio_inventario` conserva el valor original.
 - Para volver a cargarlos hay que borrar los datos: `docker compose down -v` (**borra también pedidos, clientes y caja**) y luego `docker compose up --build`.
@@ -126,13 +126,13 @@ Invoke-RestMethod http://localhost:8080/api/usuarios/usuarios -Headers @{ Author
 **Decisiones propias**
 
 - **Precios:** manda el catálogo, que es lo que ve la clienta. Lo que no sale en el catálogo usa el precio del inventario, sin descuento.
-- **El 5 % se resta del precio del catálogo:** Aura de $189.000 queda en $179.550, muy cerca de los $180.000 del inventario.
 - **El descuento se puede quitar por prenda** (columna `aplica_descuento` de `variante`), porque dentro de Clásico y Azur hay prendas de Medellín sin descuento.
 - **Nombres:** cuando los PDF no coinciden, manda el catálogo.
 
 | En el inventario | En la tienda | Por qué |
 | --- | --- | --- |
-| Rosado estilo nuevo / Francia (XS, S, M) | Lumina | Mismo color y mismas tallas |
+| Rosado estilo nuevo, sin nombre (XS) | Francia | Lo confirmó la dueña |
+| Francia, rosado (S y M) | Lumina | Mismo color y mismas tallas. Falta confirmarlo |
 | Jogger verde, Ímpetu XS | Ímpetu verde petróleo | Es el único verde del catálogo, en XS y M |
 | Negro jogger premium S, "Coral Vita" | Esencia Vital Premium | Mismo color, tela y talla |
 | Negro polo premium M, "Esplendor" | Signature negro | Mismo color, tela y talla |
@@ -142,22 +142,32 @@ Invoke-RestMethod http://localhost:8080/api/usuarios/usuarios -Headers @{ Author
 - Las páginas 6 y 7 del inventario son notas de abonos con el nombre de una persona: no se cargaron.
 - Los PDF no se suben a GitHub: el catálogo pesa 108 MB y el límite es 100 MB.
 
+## Respuestas de la dueña ✅
+
+- **Descuento:** el precio del catálogo es antes del 5 %, y solo lo llevan los productos que el catálogo marca con "5 % DTO". El precio final se redondea a la centena más cercana: $189.900 → $180.400 y $189.000 → $179.600. Se calcula solo en `Precios` (catálogo); la tienda, el carrito y ventas usan ese valor.
+- **Costos:** $80.000 los conjuntos propios (89 variantes) y $95.000 los de reventa de Medellín (6). Las 2 blusas sueltas quedan sin costo. Están en la columna `costo` de `inventario.csv`.
+- **Talla XXS:** se vende al precio del catálogo.
+- **Esplendor XS, polo bota ancha:** es verde oliva. Conserva el precio del inventario ($170.000, sin descuento).
+- **Francia:** así se llama el uniforme rosado nuevo que estaba sin nombre. La carga anterior lo había unido a Lumina; ahora es un producto aparte, con su única prenda (XS). Como no sale con ese nombre en el catálogo, usa el precio del inventario ($170.000, sin descuento) y no tiene foto.
+- **WhatsApp de pedidos:** 573028219417 (`WHATSAPP_NUMERO` en `.env`).
+
+**Cómo se probó:** con Docker y una base de datos nueva, un pedido de cinco prendas dio el mismo total ($739.900) en el carrito, en ventas y en el mensaje de WhatsApp. Al pagarlo, el panel mostró ventas por $739.900 y ganancia por $404.900, con aviso de una prenda sin costo (la blusa).
+
 ## Qué falta
 
 **Confirmar con la dueña**
 
-- **El 5 %:** ¿$189.000 es el precio antes o después del descuento? La tienda lo toma como antes.
-- **Fecha del inventario:** el archivo se llama "octubre 16 2026", pero adentro dice "enero 10-2026". Si es de enero, las unidades pueden haber cambiado.
-- **Nombres de la tabla anterior**, sobre todo los tres premium.
-- **Tallas XXS:** en el inventario cuestan $140.000 y en el catálogo lo mismo que las demás ($169.900 o $179.900). La tienda usa el catálogo.
-- **Esplendor XS:** el inventario no dice el color. Aparece como "Por confirmar".
+- **Francia o Lumina:** el inventario llama "Francia" a dos uniformes rosados (S y M) que en la tienda están como Lumina. ¿Son Lumina o son el modelo nuevo Francia? Mientras tanto, Lumina no se toca. Ojo: el catálogo publica Lumina en XS, S y M, y la XS es la que pasó a Francia.
+- **Precio de Esplendor verde oliva XS:** está en $170.000, pero el mismo uniforme en M cuesta $189.900 menos el 5 % ($180.400). ¿Se deja así?
+- **Inventario:** sigue pendiente; la dueña lo va a actualizar. El archivo actual se llama "octubre 16 2026", pero adentro dice "enero 10-2026". Si es de enero, las unidades pueden haber cambiado.
+- **Nombres de la tabla de Datos reales**, sobre todo los tres premium.
 - **Brisa, página 46 del catálogo ($249.000):** tiene la misma foto que Nova ($239.000). Se cargó solo como Nova.
 - **Guía de tallas:** la cintura del pantalón dice 72 cm tanto en L como en XL. Puede ser un error del catálogo.
-- **Costos:** ninguna prenda tiene costo, así que la ganancia del panel es igual a las ventas hasta que se registren.
+- **Costos que faltan:** las blusas sueltas y los encargos en otra talla. Los conjuntos premium quedaron en $80.000, igual que los demás propios: ¿es correcto?
 
 **Por hacer**
 
-- Fotos que no están en el catálogo: Azur azul claro, Clásico rosado con gris y negro con gris, Dulce Esencia gris con azul, Lyra azul y mandarino, Nova con gris y Redondo.
+- Fotos que no están en el catálogo: Azur azul claro, Clásico rosado con gris y negro con gris, Dulce Esencia gris con azul, Francia, Lyra azul y mandarino, Nova con gris y Redondo.
 - Agregar las capturas al `README.md`.
 - Antes de publicar en internet: cambiar todas las claves del `.env`, poner https, agregar `COOKIE_SEGURA: "true"` al servicio `web` en `docker-compose.yml` y cambiar `TIENDA_URL` y `ENLACES_URL` por las direcciones públicas.
 - Programar copias de seguridad de la base de datos y de las fotos.
