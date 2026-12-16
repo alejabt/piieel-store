@@ -41,7 +41,7 @@ Eureka, gateway, tres servicios y MySQL con Docker Compose.
 - Entidad `usuario` con contraseña BCrypt, login con JWT HS256 de 8 horas y bloqueo de 15 minutos al quinto intento fallido.
 - CRUD de usuarios solo para ADMIN. El primer ADMIN se crea al arrancar con `ADMIN_EMAIL` y `ADMIN_PASSWORD`.
 - El gateway valida el token en cada petición: 401 sin token, 403 sin permiso. `reservar` y `liberar` quedan bloqueadas desde afuera, incluso para la administradora.
-- Claves en `.env` (no se sube); `.env.example` con valores de muestra.
+- Claves en `.env` (no se sube); `.env.example` con valores de muestra. Si no hay `.env`, `docker-compose.yml` usa esos mismos valores de prueba, así que basta con `docker compose up --build`.
 - Pruebas unitarias del bloqueo de cuenta y de las reglas de acceso.
 
 **Cómo probarlo** (PowerShell)
@@ -101,7 +101,7 @@ Invoke-RestMethod http://localhost:8080/api/usuarios/usuarios -Headers @{ Author
 **Cómo probarlo**
 
 1. En http://localhost:8090 abre un uniforme, elige talla, agrégalo al carrito y envía el pedido. Se abre WhatsApp con el resumen.
-2. En http://localhost:8090/admin entra con el administrador del `.env`.
+2. En http://localhost:8090/admin entra con el administrador de prueba (`admin@piieel.co` / `PiiEEL-prueba-2026`) o con el del `.env`, si lo creaste.
 3. En Pedidos, abre el que creaste, registra la mitad (pasa a Separado) y luego el resto (pasa a Pagado). El inventario y la caja cambian solos.
 4. Crea un usuario con rol de vendedora y entra con él: no ve caja, productos, enlaces ni usuarios.
 
@@ -168,7 +168,6 @@ Invoke-RestMethod http://localhost:8080/api/usuarios/usuarios -Headers @{ Author
 **Por hacer**
 
 - Fotos que no están en el catálogo: Azur azul claro, Clásico rosado con gris y negro con gris, Dulce Esencia gris con azul, Francia, Lyra azul y mandarino, Nova con gris y Redondo.
-- Agregar las capturas al `README.md`.
-- Antes de publicar en internet: cambiar todas las claves del `.env`, poner https, agregar `COOKIE_SEGURA: "true"` al servicio `web` en `docker-compose.yml` y cambiar `TIENDA_URL` y `ENLACES_URL` por las direcciones públicas.
+- Antes de publicar en internet: crear el `.env` con claves propias (las de prueba están a la vista en GitHub), poner https, agregar `COOKIE_SEGURA: "true"` al servicio `web` en `docker-compose.yml` y cambiar `TIENDA_URL` y `ENLACES_URL` por las direcciones públicas.
 - Programar copias de seguridad de la base de datos y de las fotos.
 - El formulario de pedidos es público y no tiene límite de envíos ni captcha: alguien podría llenar la lista con pedidos falsos. No afectarían el inventario ni la caja.
