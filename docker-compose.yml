@@ -1,7 +1,7 @@
 # PiiEEL Store: todo el sistema arranca con
-#   copy .env.example .env        (solo la primera vez)
 #   docker compose up --build
-# Las claves salen del archivo .env, que no se sube a GitHub.
+# Cada clave tiene un valor de prueba por defecto (los mismos de .env.example).
+# Si existe un archivo .env, sus valores tienen prioridad. El .env no se sube a GitHub.
 #
 # Solo se publican el gateway (8080) y la web (8090). Los demás puertos están comentados con la nota
 # "solo para pruebas": quítales el # para entrar a Eureka, Swagger o MySQL desde tu PC.
@@ -12,9 +12,9 @@ services:
     image: mysql:8.4
     container_name: piieel-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Falta el archivo .env. Copialo con copy .env.example .env}
-      MYSQL_USER: ${DB_USER}
-      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123}
+      MYSQL_USER: ${DB_USER:-piieel}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-piieel123}
       TZ: America/Bogota
     # ports:   # solo para pruebas
     #   - "3308:3306"   # 3308 en tu PC para no chocar con XAMPP (3307) ni con el otro MySQL (3306)
@@ -39,7 +39,7 @@ services:
     environment:
       TZ: America/Bogota
       EUREKA_URL: http://eureka-server:8761/eureka
-      JWT_SECRET: ${JWT_SECRET}
+      JWT_SECRET: ${JWT_SECRET:-cambia-este-secreto-por-uno-largo-y-al-azar-0123456789}
     ports:
       - "8080:8080"
     depends_on:
@@ -52,11 +52,11 @@ services:
     environment:
       TZ: America/Bogota
       DB_URL: jdbc:mysql://mysql:3306/db_usuarios
-      DB_USER: ${DB_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
-      JWT_SECRET: ${JWT_SECRET}
-      ADMIN_EMAIL: ${ADMIN_EMAIL}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      DB_USER: ${DB_USER:-piieel}
+      DB_PASSWORD: ${DB_PASSWORD:-piieel123}
+      JWT_SECRET: ${JWT_SECRET:-cambia-este-secreto-por-uno-largo-y-al-azar-0123456789}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@piieel.co}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-PiiEEL-prueba-2026}
       EUREKA_URL: http://eureka-server:8761/eureka
     # ports:   # solo para pruebas
     #   - "8081:8081"
@@ -76,11 +76,11 @@ services:
     environment:
       TZ: America/Bogota
       DB_URL: jdbc:mysql://mysql:3306/db_catalogo
-      DB_USER: ${DB_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
-      WHATSAPP_NUMERO: ${WHATSAPP_NUMERO}
-      TIENDA_URL: ${TIENDA_URL}
-      ENLACES_URL: ${ENLACES_URL}
+      DB_USER: ${DB_USER:-piieel}
+      DB_PASSWORD: ${DB_PASSWORD:-piieel123}
+      WHATSAPP_NUMERO: ${WHATSAPP_NUMERO:-573028219417}
+      TIENDA_URL: ${TIENDA_URL:-http://localhost:8090}
+      ENLACES_URL: ${ENLACES_URL:-http://localhost:8080}
       EUREKA_URL: http://eureka-server:8761/eureka
     # ports:   # solo para pruebas
     #   - "8082:8082"
@@ -99,9 +99,9 @@ services:
     environment:
       TZ: America/Bogota
       DB_URL: jdbc:mysql://mysql:3306/db_ventas
-      DB_USER: ${DB_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
-      WHATSAPP_NUMERO: ${WHATSAPP_NUMERO}
+      DB_USER: ${DB_USER:-piieel}
+      DB_PASSWORD: ${DB_PASSWORD:-piieel123}
+      WHATSAPP_NUMERO: ${WHATSAPP_NUMERO:-573028219417}
       EUREKA_URL: http://eureka-server:8761/eureka
     # ports:   # solo para pruebas
     #   - "8083:8083"
@@ -118,7 +118,7 @@ services:
     environment:
       TZ: America/Bogota
       GATEWAY_URL: http://gateway-service:8080
-      WHATSAPP_NUMERO: ${WHATSAPP_NUMERO}
+      WHATSAPP_NUMERO: ${WHATSAPP_NUMERO:-573028219417}
     ports:
       - "8090:8090"
     depends_on:

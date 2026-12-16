@@ -49,15 +49,16 @@ Tecnologías: Java 21, Spring Boot 3.5, Spring Cloud 2025.0, Spring Data JPA, Sp
 Requisito: Docker Desktop abierto. En una terminal, dentro de la carpeta del proyecto:
 
 ```powershell
-copy .env.example .env
 docker compose up --build
 ```
+
+No hace falta crear ningún archivo antes: cada clave tiene un valor de prueba por defecto.
 
 La primera vez tarda varios minutos porque descarga las imágenes y compila cada servicio. Cuando termine, espera cerca de un minuto a que los servicios se registren en Eureka.
 
 El catálogo arranca con los datos reales de PiiEEL que están en `db/`: 21 modelos, 105 unidades y 81 fotos.
 
-Antes de usar la tienda de verdad, cambia las claves del archivo `.env`.
+**Opcional: cambiar las claves.** Copia `.env.example` como `.env` (`copy .env.example .env`) y cambia los valores. Si el archivo `.env` existe, sus valores reemplazan a los de prueba. Hazlo antes de usar la tienda de verdad. El `.env` no se sube a GitHub.
 
 Para apagar todo: `Ctrl + C` y luego `docker compose down`. Los datos y las fotos se conservan.
 
@@ -70,7 +71,7 @@ Para apagar todo: `Ctrl + C` y luego `docker compose down`. Los datos y las foto
 | Productos por el gateway | http://localhost:8080/api/catalogo/productos |
 | Con filtros | http://localhost:8080/api/catalogo/productos?linea=Premium&talla=M |
 
-**Administrador de prueba** (el de `.env.example`): `admin@piieel.co` / `PiiEEL-prueba-2026`
+**Administrador de prueba** (el que se crea por defecto): `admin@piieel.co` / `PiiEEL-prueba-2026`
 
 ### Eureka, Swagger y MySQL
 
